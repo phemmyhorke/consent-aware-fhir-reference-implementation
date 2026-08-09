@@ -148,7 +148,9 @@ REQUIRED_PATHS=(
   "scripts/capture-validation-evidence.sh" "scripts/create-release.sh"
   "scripts/validation-evidence-manifest.mjs" "scripts/verify-live-workflows.sh"
   "artifacts/validation-evidence/SCREENSHOT_MANIFEST.json"
-  "artifacts/validation-evidence/axe-results.json" "artifacts/validation-evidence/hd"
+  "artifacts/validation-evidence/axe-results.json"
+  "artifacts/validation-evidence/execution/README.md"
+  "artifacts/validation-evidence/hd"
 )
 
 for relative_path in "${REQUIRED_PATHS[@]}"; do
@@ -181,6 +183,83 @@ done < <(find "$SCREENSHOT_DIRECTORY" -type f -print0)
 ' "$SCREENSHOT_COUNT" >&2
   exit 1
 }
+
+node - "$PAYLOAD_ROOT" <<'NODE'
+const { createHash } = require('node:crypto');
+const { readFileSync, readdirSync, statSync } = require('node:fs');
+const { join, posix } = require('node:path');
+
+const payloadRoot = process.argv[2];
+const manifestName = 'SOURCE_MANIFEST.json';
+const manifest = JSON.parse(readFileSync(join(payloadRoot, manifestName), 'utf8'));
+
+function fail(message) {
+  process.stderr.write(`SOURCE_MANIFEST verification failed: ${message}\n`);
+  process.exit(1);
+}
+
+if (!Array.isArray(manifest.files)) {
+  fail('files must be an array');
+}
+if (manifest.fileCountExcludingManifest !== manifest.files.length) {
+  fail(`declared count ${manifest.fileCountExcludingManifest} does not match ${manifest.files.length} records`);
+}
+
+const records = new Map();
+for (const record of manifest.files) {
+  if (!record || typeof record.path !== 'string') {
+    fail('every record must have a string path');
+  }
+  if (
+    record.path === manifestName
+    || posix.isAbsolute(record.path)
+    || posix.normalize(record.path) !== record.path
+    || record.path.startsWith('../')
+  ) {
+    fail(`invalid release-relative path: ${record.path}`);
+  }
+  if (records.has(record.path)) {
+    fail(`duplicate path: ${record.path}`);
+  }
+  records.set(record.path, record);
+}
+
+function listFiles(directory, prefix = '') {
+  const paths = [];
+  for (const entry of readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      paths.push(...listFiles(join(directory, entry.name), relativePath));
+    } else if (entry.isFile() && relativePath !== manifestName) {
+      paths.push(relativePath);
+    }
+  }
+  return paths;
+}
+
+const actualPaths = listFiles(payloadRoot).sort();
+const manifestPaths = [...records.keys()].sort();
+const missing = manifestPaths.filter((path) => !actualPaths.includes(path));
+const unexpected = actualPaths.filter((path) => !records.has(path));
+if (missing.length || unexpected.length) {
+  fail(`inventory mismatch; missing=[${missing.join(', ')}], unexpected=[${unexpected.join(', ')}]`);
+}
+
+for (const path of manifestPaths) {
+  const record = records.get(path);
+  const bytes = readFileSync(join(payloadRoot, path));
+  const sizeBytes = statSync(join(payloadRoot, path)).size;
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  if (record.sizeBytes !== sizeBytes) {
+    fail(`${path}: size ${sizeBytes}, manifest ${record.sizeBytes}`);
+  }
+  if (record.sha256 !== sha256) {
+    fail(`${path}: SHA-256 ${sha256}, manifest ${record.sha256}`);
+  }
+}
+
+process.stdout.write(`SOURCE_MANIFEST verified: ${manifestPaths.length} listed files.\n`);
+NODE
 
 FILE_COUNT="$(find "$PAYLOAD_ROOT" -type f | wc -l | tr -d '[:space:]')"
 tar -czf "$ARCHIVE_TMP" -C "$STAGING_ROOT" "$PACKAGE_NAME"

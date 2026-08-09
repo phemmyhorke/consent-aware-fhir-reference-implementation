@@ -17,7 +17,7 @@ export default defineConfig({
   forbidOnly: true,
   reporter: [
     ['list'],
-    ['json', { outputFile: resolve(artifactRoot, 'playwright-report.json') }],
+    ['json', { outputFile: resolve(artifactRoot, 'playwright-results', 'playwright-report.json') }],
   ],
   use: {
     baseURL: process.env.VALIDATION_BASE_URL || 'http://127.0.0.1:15173',

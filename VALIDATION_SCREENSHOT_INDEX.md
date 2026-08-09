@@ -1,10 +1,10 @@
 # Validation Screenshot Index
 
-This index covers the complete deterministic validation screenshot set in `artifacts/validation-evidence/hd`. The 19 lossless PNG files and their dimensions and SHA-256 values match `artifacts/validation-evidence/SCREENSHOT_MANIFEST.json`; no manifest mismatch was found.
+This index covers the complete deterministic validation screenshot set in `artifacts/validation-evidence/hd`. The set was regenerated on August 9, 2026, against source commit `71f2d9afc083ea5c0d9dad98179ed4cf8e06369f`; `SCREENSHOT_MANIFEST.json` was generated at `2026-08-09T19:56:39.338Z`. The 19 lossless PNG files and their dimensions and SHA-256 values were verified successfully.
 
-Capture profile: desktop screenshots use a 1600 × 1000 CSS-pixel viewport at 2× device scale and are 3200 × 2000 pixels, except the full-page request form at 3200 × 7012. The mobile screenshot uses a 430 × 932 CSS-pixel viewport at 3× device scale and is 1290 × 2796. The role comparison is a 3200 × 2000 composite made from equal-scale application captures.
+Capture profile: desktop screenshots use a 1600 × 1000 CSS-pixel viewport at 2× device scale and are 3200 × 2000 pixels, except the full-page request form at 3200 × 5640. The mobile screenshot uses a 430 × 932 CSS-pixel viewport at 3× device scale and is 1290 × 2796. The role comparison is a 3200 × 2000 composite made from equal-scale application captures.
 
-Accessibility evidence: `artifacts/validation-evidence/axe-results.json` contains 11 automated scans across unauthenticated, facility, patient, auditor, and mobile states. It reports 0 total violations and 0 critical/serious blocking violations. This is useful automated validation evidence, not a claim of complete WCAG 2.2 AA conformance; manual keyboard, assistive-technology, zoom/reflow, and announcement testing remain necessary.
+Accessibility evidence: fresh `artifacts/validation-evidence/axe-results.json`, generated at `2026-08-09T19:56:39.262Z`, contains 11 automated scans across unauthenticated, facility, patient, auditor, and mobile states. It reports 0 total violations and 0 critical/serious blocking violations. This is useful automated validation evidence, not a claim of complete WCAG 2.2 AA conformance; manual keyboard, assistive-technology, zoom/reflow, and announcement testing remain necessary.
 
 Visual review result: all 19 screenshots are readable, internally consistent with their named state, and free of blank, loading, error-page, obvious clipping, and horizontal-overflow defects. Detail drawers intentionally place some content below the captured viewport, and the long request form is necessarily dense when reduced to fit a document page.
 
@@ -26,7 +26,7 @@ Visual review result: all 19 screenshots are readable, internally consistent wit
 
 ## Screenshot 02 — Scoped transfer-request draft
 
-- **File / dimensions:** `02-scoped-transfer-request.png` — 3200 × 7012 full-page capture.
+- **File / dimensions:** `02-scoped-transfer-request.png` — 3200 × 5640 full-page capture.
 - **Description:** Complete request form showing patient, recipient, typed purpose, fixed permitted actions, generated versus planned resource categories, clinical-data dates, consent dates, review summary, filters, and the transfer table.
 - **Demonstrates:** A bounded data-minimization workflow with `CARE_COORDINATION` mapped to HL7 v3 ActReason `COC` and unavailable synthetic resource types visibly disabled as planned.
 - **Supporting source/service:** `frontend/src/features/FacilityAWorkspace.jsx`, `frontend/src/components/TransferTable.jsx`, `frontend/src/constants.js`, `PurposeOfUse.java`, `TransferCreateRequest.java`, and `ExchangeWorkflowService` through `POST /api/transfers` and `GET /api/fhir/resource-type-catalog`.
@@ -102,7 +102,7 @@ Visual review result: all 19 screenshots are readable, internally consistent wit
 - **Description:** Facility B received-packages view showing a prominent, dismissible “Access blocked and audited” alert above the revoked transfer row.
 - **Demonstrates:** Revoked consent prevents access even for the intended recipient, while the record retains delivered-integrity and FHIR-validation evidence.
 - **Supporting source/service:** `frontend/src/components/BlockedAccess.jsx`, `frontend/src/features/FacilityBWorkspace.jsx`, `ConsentGuard.java`, and `ExchangeWorkflowService.access`.
-- **Known limitation:** The visual state does not show the underlying HTTP error payload or the associated immutable audit-record details; those are verified separately.
+- **Known limitation:** The visual state does not show the underlying HTTP error payload or the associated audit-record and hash-chain details; those are verified separately.
 
 ## Screenshot 12 — Wrong-organization authorization denial
 

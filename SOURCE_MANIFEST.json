@@ -12,7 +12,7 @@
   "developmentToolingRecord": "AI_ASSISTED_DEVELOPMENT.md",
   "documentationIndex": "DOCUMENTATION_INDEX.md",
   "syntheticDataOnly": true,
-  "fileCountExcludingManifest": 220,
+  "fileCountExcludingManifest": 221,
   "files": [
     {
       "path": ".env.example",
@@ -21,8 +21,8 @@
     },
     {
       "path": ".gitignore",
-      "sizeBytes": 707,
-      "sha256": "64d72a75ce58b580a8f7691df2bce1c4394a8deb3b992274d18b559976e346af"
+      "sizeBytes": 941,
+      "sha256": "841edba88121e666850dc51a2032e40e84ac3dc8023fe98a12f6b7d57e8b7afd"
     },
     {
       "path": "ACADEMIC_ORIGIN.md",
@@ -91,13 +91,13 @@
     },
     {
       "path": "RELEASE_IMPLEMENTATION_PLAN.md",
-      "sizeBytes": 2443,
-      "sha256": "193392198aa814b158f46b20da26c65cb322d14b690c875ba40b2877a944dbb0"
+      "sizeBytes": 2723,
+      "sha256": "75363d1a40e5d8706d998c96e67cf616a3260ebb15686a6c6f48e70a0269c578"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "sizeBytes": 1673,
-      "sha256": "566237ef1eb6e0ffe584ca009f7c94bd528d012ed8b27aa620ade68990b4fb85"
+      "sizeBytes": 2472,
+      "sha256": "f83f7f7a3468311d2763d6fc0783f881266327ef6ea4e18134a2e8a4532fc1e9"
     },
     {
       "path": "SECURITY.md",
@@ -106,8 +106,8 @@
     },
     {
       "path": "TEST_REPORT.md",
-      "sizeBytes": 4132,
-      "sha256": "794421ad78eb54dcb68bedbcebc7ca2e9276e761aa90b44bafbc7a78f42245d0"
+      "sizeBytes": 4940,
+      "sha256": "63113d1ffefe5aa290ce7ba44d1cb62318d88bf15ae598035a64a701b9722746"
     },
     {
       "path": "UI_IMPLEMENTATION_PLAN.md",
@@ -126,18 +126,23 @@
     },
     {
       "path": "VALIDATION_SCREENSHOT_INDEX.md",
-      "sizeBytes": 18120,
-      "sha256": "4029386b7c1dd94ec19c21fc38171d9bf0396587b50887188200e3c5cee918be"
+      "sizeBytes": 18286,
+      "sha256": "c662f9fd6b236b584970d0b6106c7a394dbc1634981cd9df4a8ef251c875bba6"
     },
     {
       "path": "artifacts/validation-evidence/SCREENSHOT_MANIFEST.json",
-      "sizeBytes": 12534,
-      "sha256": "94703bf3e5a3a4fbdf482565d782434453733d4000d094199f28992fab4a9e46"
+      "sizeBytes": 12874,
+      "sha256": "c0021f6acfbd174346d7c82121815a044eab1410878895e4e09fe3fbd1591a55"
     },
     {
       "path": "artifacts/validation-evidence/axe-results.json",
       "sizeBytes": 2851,
-      "sha256": "c1c0e86df0c8602522cb493ea6d1fcf91ec16a06658b83c1a0c7863439869057"
+      "sha256": "afa028643ff5c42af930771e467b306d48b2b180fc15b6c199bbb2c1f6e5c60b"
+    },
+    {
+      "path": "artifacts/validation-evidence/execution/README.md",
+      "sizeBytes": 2974,
+      "sha256": "1b3f5e3e10857424357cca08e09a10703dc6021cd5798afb73fbb0d27a308f3b"
     },
     {
       "path": "artifacts/validation-evidence/hd/00-login.png",
@@ -146,78 +151,78 @@
     },
     {
       "path": "artifacts/validation-evidence/hd/01-facility-overview.png",
-      "sizeBytes": 316392,
-      "sha256": "55bd9dfcde82636b18f926c8884ee7cdf0342c677bbd3314d00366bc0bd3d2fb"
+      "sizeBytes": 316668,
+      "sha256": "f9e19e59d463a8b7053191553e50d5a24201af44847cad25b7f3635dbf355bf6"
     },
     {
       "path": "artifacts/validation-evidence/hd/02-scoped-transfer-request.png",
-      "sizeBytes": 1268169,
-      "sha256": "5b47010cab7dfcd1c8c381c7b0b63a895ef0e15f57cd4d089aa30df1a6eb5312"
+      "sizeBytes": 1262895,
+      "sha256": "489d2d9528915f1f1e909530e2547030c13286ac4ecacd6d4ad8e7399e99c697"
     },
     {
       "path": "artifacts/validation-evidence/hd/03-patient-consent-review.png",
-      "sizeBytes": 516505,
-      "sha256": "58564077b033a3948e72e0758de93063d7d1aa777d1168afa3f62bfb572cb2b2"
+      "sizeBytes": 516587,
+      "sha256": "3e7c74b31503c252127adecf0991e6f0b183f5a69cfa8f5d63ab4132340eab3d"
     },
     {
       "path": "artifacts/validation-evidence/hd/04-approved-consent-details.png",
-      "sizeBytes": 523450,
-      "sha256": "7fa035764b8dded894f3ca34b1b135de7af2de9e8dcc92cae02e2376a29e99ec"
+      "sizeBytes": 524340,
+      "sha256": "bd395fff85757bf4c97b07e426a6aebe2125b9a549e14231e3f978d659ccd9c2"
     },
     {
       "path": "artifacts/validation-evidence/hd/05-denied-consent.png",
-      "sizeBytes": 505172,
-      "sha256": "d2052a647ee4d06fd2d02a5277782f5581d506dd911ceffa90c0a158357e9b3e"
+      "sizeBytes": 505957,
+      "sha256": "36b5f4d0790d48dcaf526d3f8ddf24c3a8e99d21d1c5b2920310bb09667c3493"
     },
     {
       "path": "artifacts/validation-evidence/hd/06-revoked-consent.png",
-      "sizeBytes": 518315,
-      "sha256": "d3026dcc5c1b01653c726a95f55393644b930a3f02dcccd70dc778cbf3379918"
+      "sizeBytes": 518827,
+      "sha256": "3e6cd657a441961b6ce035741ae8a84e14c47f2fcd0209252d7070085a640e64"
     },
     {
       "path": "artifacts/validation-evidence/hd/07-fhir-validation-zero-warnings.png",
-      "sizeBytes": 426904,
-      "sha256": "33384b62c9f8395b39f08bea4bba3d7479fc0bfd15252d24f9ee6bbdf2503b39"
+      "sizeBytes": 427517,
+      "sha256": "0a87b7e9c44b1c8fc5e039f7b57add172552965f28b011e597d8522e309492d2"
     },
     {
       "path": "artifacts/validation-evidence/hd/08-encrypted-signed-delivery.png",
-      "sizeBytes": 527063,
-      "sha256": "d72463e67cb2d495ef693ab3094810280bd73160a86d2011bd478dc4b566b9f2"
+      "sizeBytes": 530103,
+      "sha256": "41c370ffc82b41a0ae707ca2d2eb3b8795dadd854a05aeebd9553ab39232c4c5"
     },
     {
       "path": "artifacts/validation-evidence/hd/09-authorized-recipient-access.png",
-      "sizeBytes": 480547,
-      "sha256": "6ac80e18b50c503c63ec117c9d77244bb18325ad2be6320b127e0061be970bc2"
+      "sizeBytes": 483175,
+      "sha256": "8196bf76a8864c5bb7b13eb0bdb534baa265ea7b82d78f228760795ced586add"
     },
     {
       "path": "artifacts/validation-evidence/hd/10-fhir-bundle-summary.png",
-      "sizeBytes": 480693,
-      "sha256": "21b55a8aa397ee82480f9d65deb1ea65649c2ce856b93f76f9176693a667a819"
+      "sizeBytes": 483320,
+      "sha256": "9acaa4d6c3e93fc8ad27375495993648112902ed68e1b2188155d54bb671436c"
     },
     {
       "path": "artifacts/validation-evidence/hd/11-access-blocked-after-revocation.png",
-      "sizeBytes": 388738,
-      "sha256": "5f166040430c91071edd9aae715c79c994fcc6f2408c6dbeb800a399964fd1f1"
+      "sizeBytes": 389483,
+      "sha256": "620c2a159864d82f33dfa42d98e38782602d7d5d5b28113f40cc0fcd49c667a1"
     },
     {
       "path": "artifacts/validation-evidence/hd/12-access-blocked-wrong-organization.png",
-      "sizeBytes": 472663,
-      "sha256": "4e5ef6dca6443a3c04438f2daa6b24bd6958c247dfee519c3b8aabe4c3aa6cfd"
+      "sizeBytes": 477293,
+      "sha256": "f008c190746775a3b0fb302ddecfac6f83633337a603c3ecbba1fc6e7a3370e4"
     },
     {
       "path": "artifacts/validation-evidence/hd/13-auditor-overview.png",
-      "sizeBytes": 394215,
-      "sha256": "4a5151e6bf3d6e03b09462e4ad0025ca63727792f8b50dd52eedb47e065fdcb0"
+      "sizeBytes": 399044,
+      "sha256": "816bac1820a597810ad1eccbaf039e1ee6c8bb8d8203e44b14fcb03c05856efb"
     },
     {
       "path": "artifacts/validation-evidence/hd/14-audit-timeline.png",
-      "sizeBytes": 617912,
-      "sha256": "f340a74d042d3576ac51c39938abc3b64b7f542f2107dad79840a0100249d5e7"
+      "sizeBytes": 630676,
+      "sha256": "36fda31f4a8fc66dc6958897890c1220be56e86366d3ec26e300d57b57e050a0"
     },
     {
       "path": "artifacts/validation-evidence/hd/15-audit-event-hash-details.png",
-      "sizeBytes": 638519,
-      "sha256": "36e20568d3f648c69af90d94322257bf882a98e6e1293a22eb8fa06115bc823c"
+      "sizeBytes": 642409,
+      "sha256": "7f40bd28c3cc0fa7a172f3a8d28584d21c60a1eaa1f450fc763dbc4641f567e1"
     },
     {
       "path": "artifacts/validation-evidence/hd/16-system-readiness-with-denominators.png",
@@ -226,13 +231,13 @@
     },
     {
       "path": "artifacts/validation-evidence/hd/17-patient-mobile-consent-review.png",
-      "sizeBytes": 325894,
-      "sha256": "60d49787f40a005b944d70fe4e2b5086dc7234a6eab8c6ae78d86579c88f8be1"
+      "sizeBytes": 325300,
+      "sha256": "4048a4cff2375b1627a2bf95739e33fa84780f9383bde0b09983c72e7c3dbfe1"
     },
     {
       "path": "artifacts/validation-evidence/hd/18-role-modes-comparison.png",
-      "sizeBytes": 410343,
-      "sha256": "30c07d2ec31282194a98da303c6cd81401633ad7fe526e5b0c74a11622f33d3e"
+      "sizeBytes": 410143,
+      "sha256": "bc698ead4ecc85bcd52241835fb6306572d48c963d918b887d2410dc099fce4a"
     },
     {
       "path": "backend/.dockerignore",
@@ -766,8 +771,8 @@
     },
     {
       "path": "frontend/playwright.validation.config.ts",
-      "sizeBytes": 1283,
-      "sha256": "4fc6b0de5f09aa9c7131035ce3f89baef997d86673abb18035e784c1a1c3dcb2"
+      "sizeBytes": 1305,
+      "sha256": "33215fee04e26cec0d63e0642839e3409ab858b6073d5eb421a31c889c45e3e2"
     },
     {
       "path": "frontend/src/App.jsx",
@@ -1101,8 +1106,8 @@
     },
     {
       "path": "scripts/create-release.sh",
-      "sizeBytes": 6839,
-      "sha256": "9f892a7aa1c4ba39d3789c6bfcd71deea4e6695a8a6b2869835b507eb2d0f33b"
+      "sizeBytes": 9625,
+      "sha256": "b11558db87770c0ac611435b05223d85a6bf3399d6f86efa70d388b5a771c280"
     },
     {
       "path": "scripts/validation-evidence-manifest.mjs",

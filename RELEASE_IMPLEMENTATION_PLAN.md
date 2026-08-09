@@ -21,8 +21,9 @@ Scope: authoritative Spring Boot backend, React frontend, synthetic PostgreSQL d
 - React 18 / Vite frontend
 - Backend and frontend automated tests
 - Repeatable live-workflow verifier
-- 19 lossless validation screenshots and screenshot manifest
-- 11 automated axe scan records
+- 19 regenerated and verified lossless validation screenshots and screenshot manifest
+- 11 fresh automated axe scan records
+- Curated reproduced-execution summary
 - Apache License 2.0 and project notice
 - Academic-origin, project-provenance, project-design, authorship, and AI-assisted-development documentation
 
@@ -38,6 +39,7 @@ Scope: authoritative Spring Boot backend, React frontend, synthetic PostgreSQL d
 | Role-aware interface and responsive behavior | Complete |
 | Screenshot manifest and file hashes | Complete |
 | Automated axe records | Complete |
+| Complete validation reproduced at source commit `71f2d9afc083ea5c0d9dad98179ed4cf8e06369f` | Complete — August 9, 2026 |
 | Source allowlist and archive validation | Complete |
 | License, notice, academic continuity, project provenance, project responsibility, and AI-assisted-development records | Complete |
 
@@ -64,3 +66,4 @@ The default archive name is `consent-aware-fhir-exchange-prototype-v1.0.0.tgz`.
 - No claim of clinical validation, regulatory approval, or medical-device status.
 - No claim of US Core conformance.
 - No claim that automated accessibility scans establish complete WCAG conformance.
+- No claim that prototype cryptographic controls establish production certification.

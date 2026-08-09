@@ -34,6 +34,11 @@
 **/playwright-report/
 **/test-results/
 
+# Validation-capture intermediates (curated evidence is retained separately)
+artifacts/validation-evidence/.capture-metadata.json
+artifacts/validation-evidence/playwright-report.json
+artifacts/validation-evidence/playwright-results/
+
 # IDE and operating-system state
 **/.idea/
 **/.vscode/
