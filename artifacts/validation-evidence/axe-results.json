@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-07-18T12:07:33.021Z",
+  "failImpacts": [
+    "critical",
+    "serious"
+  ],
+  "scans": [
+    {
+      "id": "login",
+      "authenticatedRole": "UNAUTHENTICATED",
+      "workflow": "Login and demonstration-role selection",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "facility-overview",
+      "authenticatedRole": "FACILITY_USER",
+      "workflow": "Facility operational overview shell",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "facility-transfer-request",
+      "authenticatedRole": "FACILITY_USER",
+      "workflow": "Scoped transfer-request workflow",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "patient-consent-review",
+      "authenticatedRole": "PATIENT",
+      "workflow": "Pending patient consent review",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "facility-fhir-validation",
+      "authenticatedRole": "FACILITY_USER",
+      "workflow": "Zero-warning FHIR R4 Bundle validation result",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "facility-recipient-access",
+      "authenticatedRole": "FACILITY_USER",
+      "workflow": "Authorized recipient package access",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "auditor-overview",
+      "authenticatedRole": "SYSTEM_AUDITOR",
+      "workflow": "Read-only auditor overview shell",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "auditor-audit-records",
+      "authenticatedRole": "SYSTEM_AUDITOR",
+      "workflow": "Audit records and integrity overview",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "auditor-event-details",
+      "authenticatedRole": "SYSTEM_AUDITOR",
+      "workflow": "Detailed FHIR AuditEvent and hash evidence",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "auditor-system-readiness",
+      "authenticatedRole": "SYSTEM_AUDITOR",
+      "workflow": "Readiness metrics with transparent evidence denominators",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    },
+    {
+      "id": "patient-mobile-consent-review",
+      "authenticatedRole": "PATIENT",
+      "workflow": "Mobile patient consent review workflow",
+      "url": "http://127.0.0.1:15173/",
+      "violations": [],
+      "blockingViolations": []
+    }
+  ]
+}

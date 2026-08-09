@@ -1,0 +1,104 @@
+:root {
+  color: #172b31;
+  background: #f3f6f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --font-weight-medium: 600;
+  --font-weight-strong: 700;
+  --line-height-tight: 1.25;
+  --line-height-body: 1.55;
+
+  --color-ink: #172b31;
+  --color-muted: #52676c;
+  --color-subtle: #52676c;
+  --color-canvas: #f3f6f6;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafa;
+  --color-surface-raised: #ffffff;
+  --color-surface-hover: #f6f9f9;
+  --color-border: #d4dfdf;
+  --color-border-strong: #657b7f;
+  --color-divider: #d4dfdf;
+  --color-disabled-ink: #52676c;
+  --color-disabled-surface: #edf1f1;
+  --color-disabled-border: #c5d1d1;
+  --color-teal-900: #073f43;
+  --color-teal-800: #075157;
+  --color-teal-700: #09636a;
+  --color-teal-100: #dcefed;
+  --color-teal-50: #eff8f7;
+  --color-slate-900: #25383d;
+  --color-slate-700: #455b60;
+  --color-slate-100: #e7eded;
+  --color-success: #176044;
+  --color-success-bg: #e7f5ed;
+  --color-warning: #70510d;
+  --color-warning-bg: #fff5d8;
+  --color-danger: #972f3b;
+  --color-danger-bg: #fdf0f1;
+  --color-info: #255f78;
+  --color-info-bg: #edf6fa;
+  --color-focus: #0b737b;
+  --color-sidebar: #25383d;
+  --color-sidebar-border: #30494e;
+  --color-sidebar-text: #eaf3f3;
+  --color-sidebar-muted: #acbfc1;
+
+  /* Role accents change emphasis, never clinical status meaning. */
+  --role-accent: #09636a;
+  --role-accent-hover: #075157;
+  --role-accent-soft: #eff8f7;
+  --role-accent-border: #74aaa7;
+  --role-icon-background: #dcefed;
+  --role-navigation-active: rgba(110, 194, 186, 0.16);
+  --role-navigation-border: rgba(156, 220, 213, 0.24);
+  --role-focus-ring: #0b737b;
+
+  --shadow-surface: 0 1px 2px rgba(16, 42, 46, 0.07);
+  --shadow-floating: 0 16px 40px rgba(10, 34, 38, 0.18);
+  --shadow-subtle: var(--shadow-surface);
+  --shadow-overlay: var(--shadow-floating);
+  --sidebar-width: 256px;
+  --utility-height: 52px;
+  --content-max-width: 1440px;
+}
+
+.app-shell[data-role="PATIENT"] {
+  --role-accent: #4656a6;
+  --role-accent-hover: #354481;
+  --role-accent-soft: #f1f2fb;
+  --role-accent-border: #8f9bda;
+  --role-icon-background: #e4e7f8;
+  --role-navigation-active: rgba(143, 155, 218, 0.2);
+  --role-navigation-border: rgba(180, 189, 235, 0.3);
+  --role-focus-ring: #4d5db3;
+}
+
+.app-shell[data-role="SYSTEM_AUDITOR"] {
+  --role-accent: #45545f;
+  --role-accent-hover: #34424b;
+  --role-accent-soft: #f1f3f4;
+  --role-accent-border: #87949c;
+  --role-icon-background: #e4e8ea;
+  --role-navigation-active: rgba(184, 195, 201, 0.15);
+  --role-navigation-border: rgba(202, 211, 216, 0.26);
+  --role-focus-ring: #52636f;
+}

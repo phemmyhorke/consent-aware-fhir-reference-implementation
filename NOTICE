@@ -1,0 +1,11 @@
+Consent-Aware FHIR Exchange Prototype
+Public Release 1.0.0 — August 2026
+
+Project concept, architecture, requirements, technical direction, integration,
+validation review, and release management: Femi Oke.
+
+AI-assisted software-engineering tools supported implementation under Femi
+Oke's direction as described in AI_ASSISTED_DEVELOPMENT.md.
+
+Third-party dependencies retain their respective copyright and license terms.
+This software uses synthetic data only and is not approved for clinical use.

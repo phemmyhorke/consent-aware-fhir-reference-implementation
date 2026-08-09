@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": 1,
+  "release": "1.0.0",
+  "prepared": "2026-08",
+  "project": "Consent-Aware FHIR Exchange Prototype",
+  "maintainer": "Femi Oke",
+  "authorship": "Conceived and designed, directed, reviewed, integrated, tested, and approved by Femi Oke; AI-assisted development is documented separately.",
+  "academicOrigin": "Continued development of the 2024 Western Illinois University CS 599 secure FHIR data-integration project documented in ACADEMIC_ORIGIN.md and the included privacy-redacted proposal.",
+  "continuityRecord": "ACADEMIC_ORIGIN.md",
+  "repositoryProvenanceRecord": "PROJECT_PROVENANCE.md",
+  "projectResponsibilityRecord": "PROJECT_DESIGN_AND_AUTHORSHIP.md",
+  "developmentToolingRecord": "AI_ASSISTED_DEVELOPMENT.md",
+  "documentationIndex": "DOCUMENTATION_INDEX.md",
+  "syntheticDataOnly": true,
+  "fileCountExcludingManifest": 220,
+  "files": [
+    {
+      "path": ".env.example",
+      "sizeBytes": 1288,
+      "sha256": "4b1153c16b7dc5aebbb987e1a8ad4dca7a86bee4028218c47e5a5a6bdc29e0ab"
+    },
+    {
+      "path": ".gitignore",
+      "sizeBytes": 707,
+      "sha256": "64d72a75ce58b580a8f7691df2bce1c4394a8deb3b992274d18b559976e346af"
+    },
+    {
+      "path": "ACADEMIC_ORIGIN.md",
+      "sizeBytes": 4692,
+      "sha256": "c65927a64ac7d6d8e29d17eb309257b9be66e3ff4f247814995fb0b5bac88d53"
+    },
+    {
+      "path": "AI_ASSISTED_DEVELOPMENT.md",
+      "sizeBytes": 788,
+      "sha256": "2b572a4596134afc17781cdaa371b74e83fce0d03d746ab2eb408d4f6b4424a6"
+    },
+    {
+      "path": "AUTHORS.md",
+      "sizeBytes": 551,
+      "sha256": "cab38502390942ec1860240ac2e4cdd515372d35246b57221c3bc459b6811100"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sizeBytes": 2480,
+      "sha256": "65b92eeffe3fd415e379c43a7dc943baa11c0bb234ddfa7527320aec7707766c"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sizeBytes": 970,
+      "sha256": "b7ab6c2ddffda291c8ac35ea44df439034e9edafd8006f32c77077d527fae7f1"
+    },
+    {
+      "path": "DOCUMENTATION_INDEX.md",
+      "sizeBytes": 2272,
+      "sha256": "82e646770cabd58c42fc98cfef2d0181a6f400447f49d2a5ab7b689bfe701a3e"
+    },
+    {
+      "path": "IMPLEMENTATION_PLAN.md",
+      "sizeBytes": 3232,
+      "sha256": "3130fd5ca53ed1b9a68c174dc72f2e9567c479ab7cd5fe35580a94777cdecbfc"
+    },
+    {
+      "path": "IMPLEMENTATION_REPORT.md",
+      "sizeBytes": 6127,
+      "sha256": "b0ff38f87eb72072a5071f272231760e973e06f5b2d304a49fe1342d94b7514b"
+    },
+    {
+      "path": "LICENSE",
+      "sizeBytes": 10850,
+      "sha256": "8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90"
+    },
+    {
+      "path": "NOTICE",
+      "sizeBytes": 500,
+      "sha256": "b57bcc89dab2aaab602daa16b9b15f54d0cb3a0a0807a1931752e8bf16fc43df"
+    },
+    {
+      "path": "PROJECT_DESIGN_AND_AUTHORSHIP.md",
+      "sizeBytes": 1695,
+      "sha256": "32bf5eb2b080897a76701872bb451b64ccc750bee5388b7ae9c7e6e4c745a27c"
+    },
+    {
+      "path": "PROJECT_PROVENANCE.md",
+      "sizeBytes": 2064,
+      "sha256": "b22c9153a71508a61a156b5ff190da59ddeadffc530f4fc64c447095faebd6f7"
+    },
+    {
+      "path": "README.md",
+      "sizeBytes": 10734,
+      "sha256": "e2f2aa6a47f27b2e75cb36be164864efd7cc78ede48837071062bf76773dabe5"
+    },
+    {
+      "path": "RELEASE_IMPLEMENTATION_PLAN.md",
+      "sizeBytes": 2443,
+      "sha256": "193392198aa814b158f46b20da26c65cb322d14b690c875ba40b2877a944dbb0"
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "sizeBytes": 1673,
+      "sha256": "566237ef1eb6e0ffe584ca009f7c94bd528d012ed8b27aa620ade68990b4fb85"
+    },
+    {
+      "path": "SECURITY.md",
+      "sizeBytes": 10781,
+      "sha256": "6bfee0466eaf502e5e81422c57598356bbe2536f6649f53847ec7af83e38fa25"
+    },
+    {
+      "path": "TEST_REPORT.md",
+      "sizeBytes": 4132,
+      "sha256": "794421ad78eb54dcb68bedbcebc7ca2e9276e761aa90b44bafbc7a78f42245d0"
+    },
+    {
+      "path": "UI_IMPLEMENTATION_PLAN.md",
+      "sizeBytes": 1374,
+      "sha256": "d563a4ca13a4630ce6312e89fe9b120a7f76b3ea9856cca9ad883168cd10e477"
+    },
+    {
+      "path": "UI_POLISH_AUDIT.md",
+      "sizeBytes": 7743,
+      "sha256": "40173e5c3d24b33a9b2f7851a7a8335b93b3a6449004cf5a8a43e52a5d25a609"
+    },
+    {
+      "path": "UI_REDESIGN_REPORT.md",
+      "sizeBytes": 14044,
+      "sha256": "6515c48b4792e9c6ae41f69a92a19dd5cc3903fcda23522a245138b9cf24a2e9"
+    },
+    {
+      "path": "VALIDATION_SCREENSHOT_INDEX.md",
+      "sizeBytes": 18120,
+      "sha256": "4029386b7c1dd94ec19c21fc38171d9bf0396587b50887188200e3c5cee918be"
+    },
+    {
+      "path": "artifacts/validation-evidence/SCREENSHOT_MANIFEST.json",
+      "sizeBytes": 12534,
+      "sha256": "94703bf3e5a3a4fbdf482565d782434453733d4000d094199f28992fab4a9e46"
+    },
+    {
+      "path": "artifacts/validation-evidence/axe-results.json",
+      "sizeBytes": 2851,
+      "sha256": "c1c0e86df0c8602522cb493ea6d1fcf91ec16a06658b83c1a0c7863439869057"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/00-login.png",
+      "sizeBytes": 181002,
+      "sha256": "eb476af905e1c6b275e577374b25fc3a173b6d995e09b7136f5b87e65bb6753d"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/01-facility-overview.png",
+      "sizeBytes": 316392,
+      "sha256": "55bd9dfcde82636b18f926c8884ee7cdf0342c677bbd3314d00366bc0bd3d2fb"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/02-scoped-transfer-request.png",
+      "sizeBytes": 1268169,
+      "sha256": "5b47010cab7dfcd1c8c381c7b0b63a895ef0e15f57cd4d089aa30df1a6eb5312"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/03-patient-consent-review.png",
+      "sizeBytes": 516505,
+      "sha256": "58564077b033a3948e72e0758de93063d7d1aa777d1168afa3f62bfb572cb2b2"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/04-approved-consent-details.png",
+      "sizeBytes": 523450,
+      "sha256": "7fa035764b8dded894f3ca34b1b135de7af2de9e8dcc92cae02e2376a29e99ec"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/05-denied-consent.png",
+      "sizeBytes": 505172,
+      "sha256": "d2052a647ee4d06fd2d02a5277782f5581d506dd911ceffa90c0a158357e9b3e"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/06-revoked-consent.png",
+      "sizeBytes": 518315,
+      "sha256": "d3026dcc5c1b01653c726a95f55393644b930a3f02dcccd70dc778cbf3379918"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/07-fhir-validation-zero-warnings.png",
+      "sizeBytes": 426904,
+      "sha256": "33384b62c9f8395b39f08bea4bba3d7479fc0bfd15252d24f9ee6bbdf2503b39"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/08-encrypted-signed-delivery.png",
+      "sizeBytes": 527063,
+      "sha256": "d72463e67cb2d495ef693ab3094810280bd73160a86d2011bd478dc4b566b9f2"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/09-authorized-recipient-access.png",
+      "sizeBytes": 480547,
+      "sha256": "6ac80e18b50c503c63ec117c9d77244bb18325ad2be6320b127e0061be970bc2"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/10-fhir-bundle-summary.png",
+      "sizeBytes": 480693,
+      "sha256": "21b55a8aa397ee82480f9d65deb1ea65649c2ce856b93f76f9176693a667a819"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/11-access-blocked-after-revocation.png",
+      "sizeBytes": 388738,
+      "sha256": "5f166040430c91071edd9aae715c79c994fcc6f2408c6dbeb800a399964fd1f1"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/12-access-blocked-wrong-organization.png",
+      "sizeBytes": 472663,
+      "sha256": "4e5ef6dca6443a3c04438f2daa6b24bd6958c247dfee519c3b8aabe4c3aa6cfd"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/13-auditor-overview.png",
+      "sizeBytes": 394215,
+      "sha256": "4a5151e6bf3d6e03b09462e4ad0025ca63727792f8b50dd52eedb47e065fdcb0"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/14-audit-timeline.png",
+      "sizeBytes": 617912,
+      "sha256": "f340a74d042d3576ac51c39938abc3b64b7f542f2107dad79840a0100249d5e7"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/15-audit-event-hash-details.png",
+      "sizeBytes": 638519,
+      "sha256": "36e20568d3f648c69af90d94322257bf882a98e6e1293a22eb8fa06115bc823c"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/16-system-readiness-with-denominators.png",
+      "sizeBytes": 419957,
+      "sha256": "d6f631c23bb90a0ab3c4c514d30d934082f1773b185764495c51ddeb14e7b6dc"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/17-patient-mobile-consent-review.png",
+      "sizeBytes": 325894,
+      "sha256": "60d49787f40a005b944d70fe4e2b5086dc7234a6eab8c6ae78d86579c88f8be1"
+    },
+    {
+      "path": "artifacts/validation-evidence/hd/18-role-modes-comparison.png",
+      "sizeBytes": 410343,
+      "sha256": "30c07d2ec31282194a98da303c6cd81401633ad7fe526e5b0c74a11622f33d3e"
+    },
+    {
+      "path": "backend/.dockerignore",
+      "sizeBytes": 65,
+      "sha256": "1ce5bbfa5cd82ce9ee8a95ca6b57c3b508aeec2568a952084eae746ede592f06"
+    },
+    {
+      "path": "backend/.gitignore",
+      "sizeBytes": 38,
+      "sha256": "94ccd8b8cb0436788fba95da605bc37ce592491e08fe6abf1626dcc440ca7afc"
+    },
+    {
+      "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+      "sizeBytes": 166,
+      "sha256": "b0e7995e6522a43fb50b482c0ae81bf639fe7b290d11015c9cb3367f99f1bbb8"
+    },
+    {
+      "path": "backend/Dockerfile",
+      "sizeBytes": 708,
+      "sha256": "dfaa706ec32c91f708cef357ec70e4e9a4913f1c767fe2d0b7bd674b24918491"
+    },
+    {
+      "path": "backend/mvnw",
+      "sizeBytes": 11790,
+      "sha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+    },
+    {
+      "path": "backend/mvnw.cmd",
+      "sizeBytes": 8481,
+      "sha256": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c"
+    },
+    {
+      "path": "backend/pom.xml",
+      "sizeBytes": 5352,
+      "sha256": "ccb98e0d32596b917102b1140c519e05268027ad819cc582657b2296241980ac"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/SyntheticExchangeApplication.java",
+      "sizeBytes": 657,
+      "sha256": "e4aa44444c564dbb717f9abd63791eac0424f915728922a5eba13933708c9277"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/config/SecurityConfig.java",
+      "sizeBytes": 6057,
+      "sha256": "4bf0faab29602da7ac637769ca05946049bb17f8919fb6909f2f90497fe5a9fe"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/AppUserEntity.java",
+      "sizeBytes": 1443,
+      "sha256": "5a52da29b50d9c5618afe0883fb7fb11213456886d52c304155ec3eb477f4cd8"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/AuditOutcome.java",
+      "sizeBytes": 119,
+      "sha256": "0a53515307db43ff48b077a138743906ee058f960d1a854ba49e6f2d9d1aaa63"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/AuditRecordEntity.java",
+      "sizeBytes": 2027,
+      "sha256": "5c653c7553943e24f30bda53dfe6c98749b6684ddc7dc9dbd49f2a56b1b081a1"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/ConsentAction.java",
+      "sizeBytes": 946,
+      "sha256": "82564dd22c52fd9aac9fdc7c26cc587d43263a3fc94404b220fbe2edcd565a24"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/ConsentEntity.java",
+      "sizeBytes": 2253,
+      "sha256": "5da483cdb4d5d30fabaa0eca19b763d60094400137235d417a74694494745559"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/ConsentStatus.java",
+      "sizeBytes": 133,
+      "sha256": "1159abbd8e1cf2f9ca9ddb80a969dc3e8ecd3cbff59af55075a5ed042e741281"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/KeyStatus.java",
+      "sizeBytes": 102,
+      "sha256": "c0b13d6fc19ca1203a27895769a6291db7ba4d6654efd6904e2dd40a24a9c9ea"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/OrganizationEntity.java",
+      "sizeBytes": 835,
+      "sha256": "a0fb48b86bd2a493a52becc940527160e3d232abf46b80020db40d273260518f"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/OrganizationKeyEntity.java",
+      "sizeBytes": 1734,
+      "sha256": "5fdfba3e981b87b4d0a07299ea5f1b23f0831cce6162dfd1b889c4f14c191c91"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/PatientEntity.java",
+      "sizeBytes": 1255,
+      "sha256": "66bbd60dd3c837eb9ccd809fbe96ec1479bf8d77b29fc0ea706c9d0d5c0a47de"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/PurposeOfUse.java",
+      "sizeBytes": 1967,
+      "sha256": "9ec3467d506c5e3ae804c0f1c339d9fd5c4e0637f510e7138ea6f03f4c09c813"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/TransferEntity.java",
+      "sizeBytes": 2859,
+      "sha256": "8fcd6d437d82f63cb71fc0c61255b90860a7b3c86a11111d0323d85893ef184f"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/TransferStatus.java",
+      "sizeBytes": 221,
+      "sha256": "f28343c2f1c9412d8bf2cdb08a179213022cad1ec201213103a1d58eec17d4f0"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/domain/UserRole.java",
+      "sizeBytes": 115,
+      "sha256": "c3398f13e53fd10b1d31ceebcceb71f3cad0ef3ede1916d413438c8b2bbd8128"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/AuditChainResponse.java",
+      "sizeBytes": 384,
+      "sha256": "5cc880f0343912508d08e25104e41a7e40115970e38cc85a50be1a01c8124e3b"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/AuditEventResponse.java",
+      "sizeBytes": 836,
+      "sha256": "3e751c5c0967f67911bab976a7f6fdd0b5220eb9c9e31a48fcccca16398359a1"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/ConsentDecisionRequest.java",
+      "sizeBytes": 223,
+      "sha256": "ef1ec11328fb56d8b121262e47c7c19a7a2f8a291702b518301e811e78633d54"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/ConsentResponse.java",
+      "sizeBytes": 1340,
+      "sha256": "21c124e8055c931355038d36b7a22b2c2cca1b4980e0a8d5c24a42b84d87f93c"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/FhirResourceTypeCatalogItem.java",
+      "sizeBytes": 214,
+      "sha256": "3b7cc96aea3c78606458c43af062018554d01046b787d56fd1d1fde04e15371d"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/OrganizationResponse.java",
+      "sizeBytes": 254,
+      "sha256": "749bc4a2201b312a523b2d188d6427fe6726e4f4ea85456aa6bd5695c7fd88fc"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/PatientResponse.java",
+      "sizeBytes": 420,
+      "sha256": "f33285cefdd706c9427ede5e1f1d2f7e3b589828cfe0c59f720f1e82af7cba82"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/ReadinessResponse.java",
+      "sizeBytes": 1182,
+      "sha256": "931d941b8ab73600804f5c30ff9c77b7c57fa6be736a4a749280d05d35ac9aae"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/TransferAccessResponse.java",
+      "sizeBytes": 433,
+      "sha256": "3072262c431934285920f7a90884a37caf1f5f34198fbd55ffee9e755196ae88"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/TransferCreateRequest.java",
+      "sizeBytes": 769,
+      "sha256": "823427e012dcf2744e57a36e7dcd04f69e07afb20265053899d784aec76805f0"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/TransferResponse.java",
+      "sizeBytes": 1090,
+      "sha256": "62f239fb50a33ed24664cfbc85a1e6b3b891de11465245e0c7115cc24b8c2805"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/TransferValidationResponse.java",
+      "sizeBytes": 299,
+      "sha256": "bd47bb73ab386f294a8855a613717da2edff8eb71b5b32ea67b59970778769ca"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/ValidateAndDeliverRequest.java",
+      "sizeBytes": 213,
+      "sha256": "8461bc5e3b37326eeb0f3cd8f327b601379bed023640fdbe7c7a202d310539c7"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/fhir/AuditActorDto.java",
+      "sizeBytes": 340,
+      "sha256": "8d6bca821a37cd12d34e1ec9e0c0f370fb939d67569b1948901fb1ba4bbbc41f"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/fhir/AuditChainVerificationDto.java",
+      "sizeBytes": 198,
+      "sha256": "b2c7e198660ff479945eb5290740b3466fb7e36d3375fde224a3a51231c0fa2b"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/fhir/AuditRecordDto.java",
+      "sizeBytes": 485,
+      "sha256": "923cecbcfda06a8dcc05a611ef7507ecfb6f458b0caaca8188a06fbd50ea6b0c"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/fhir/FhirIssueDto.java",
+      "sizeBytes": 169,
+      "sha256": "dd41588d33ffab58fbb94cf9b49bcbf01fe52260bb7108f0e955484a9058efe5"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/dto/fhir/FhirValidationResultDto.java",
+      "sizeBytes": 505,
+      "sha256": "3446b68fbc6556cd060d2c5bbddb0d8b057b58310cd6969ffd291d331467c8a3"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/repository/AppUserRepository.java",
+      "sizeBytes": 386,
+      "sha256": "42d790912f4d1a734cf01ef3585577d2f59d6f6a064f565a6ec363e67f68a608"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/repository/AuditRecordRepository.java",
+      "sizeBytes": 628,
+      "sha256": "330d976e756d89071aa9e275ba2ff86439d486a707a197ab94f9d4704dd623d8"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/repository/ConsentRepository.java",
+      "sizeBytes": 850,
+      "sha256": "7b4481f00fef93759ea3c3a76b520934e25cbc5df0e5b92468b0cd4bcf4ead5f"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/repository/OrganizationKeyRepository.java",
+      "sizeBytes": 624,
+      "sha256": "84f52787a889b2dabbb2d3212ed55c8a88f12154a9259a0d6232d8feca9e59e0"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/repository/OrganizationRepository.java",
+      "sizeBytes": 343,
+      "sha256": "058e4ed5ee80298f4dd8f45e1093231d0ea628a073c5ba5e83c73af5ba0ea85a"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/repository/PatientRepository.java",
+      "sizeBytes": 547,
+      "sha256": "a52d246f4a8eb1977102c946e7c6af40acc7be96e44e5f5d6d4bfa9952a3725f"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/repository/TransferRepository.java",
+      "sizeBytes": 1019,
+      "sha256": "da9c79904893753b50aa6c004bbdee3c9ec608c97fbc5100b305ea74e38b774a"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/security/DatabaseUserDetailsService.java",
+      "sizeBytes": 2746,
+      "sha256": "153c997e2bd04d1eea553f682beeeceb1a230613a0fd96e9badd343ec47b30a9"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/security/JwtAuthenticationFilter.java",
+      "sizeBytes": 3698,
+      "sha256": "919f33cf35c547a0c1050b30bcbc557b2e9bbf29c5e12f713d8f0818a7f129d9"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/security/JwtService.java",
+      "sizeBytes": 2968,
+      "sha256": "ce0bba4830a21a4b4f15f20c3e6913e8806a7e46e288e1648f117e675787ef05"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/security/RestAccessDeniedHandler.java",
+      "sizeBytes": 1808,
+      "sha256": "38654581fdb05398ac6f15a1f550e73f1692450b70023c212a0d6f51116c212e"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/security/RestAuthenticationEntryPoint.java",
+      "sizeBytes": 1838,
+      "sha256": "3615858d6a4c1a96cdcf124d8cde86ed84314b3fcd4dcfe29121d1aa5a3ec418"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/security/UserPrincipal.java",
+      "sizeBytes": 3107,
+      "sha256": "2b23476a6171674ddc8d34fd6659ba9995d0e212b5e07a85fc5eba47d8399efd"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/AuditService.java",
+      "sizeBytes": 19571,
+      "sha256": "65090bf4dcf92cb98fe9df91d26ab83d40dfd845d4327a78af71449aa1243c41"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/ConsentGuard.java",
+      "sizeBytes": 7269,
+      "sha256": "1b38754efb9e72cd467fd9a6535a15d0daf34e90b46b58b25cad3764ec84e055"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/CryptoOperationException.java",
+      "sizeBytes": 300,
+      "sha256": "232f82d5c20718bf0af1195d1445971df0919362f7fe024a8a0ceb8b37738da5"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/EnvelopeCryptoService.java",
+      "sizeBytes": 14248,
+      "sha256": "f5fd1c9ff265ec19b4259db302e135fd615bba6d85c2c3aa7c7504e232586fce"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/EnvelopeVerificationException.java",
+      "sizeBytes": 323,
+      "sha256": "f0f09aa53fc3075469dbe83dc1d98aa815a2f7dcb85cbb077165e8d6e9402d49"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/ExchangeWorkflowService.java",
+      "sizeBytes": 47360,
+      "sha256": "4d160ce8d5ce2f5aae4b764e640c61671014a628de03e4da3c676ab5cdab8b1d"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/FhirService.java",
+      "sizeBytes": 19291,
+      "sha256": "bdbd7ed9bf0062a76dafe48a6f33176b5c16958a6ae698bd48b2eb6c0e2df802"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/FhirValidationException.java",
+      "sizeBytes": 485,
+      "sha256": "297ae71ea7ed3345bdf87e43ff4eed4fa0eacbae49448f75e28e92baa300dc76"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/OrganizationKeyService.java",
+      "sizeBytes": 11103,
+      "sha256": "dcbac1e84a0230809c095ad8a42eb7f76bb39d1768dd86738e922ac50df64d86"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/service/SyntheticFhirFactory.java",
+      "sizeBytes": 41714,
+      "sha256": "7b7574259b7d3402d91e9a6af47d05a128f2caec975170bcfade5f3389b7b5ce"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/CorrelationIdFilter.java",
+      "sizeBytes": 2702,
+      "sha256": "8eeed9f738ea6b879009c7889ccdb7f3fc3042cde5ff1e15af4224cd54da20f6"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/ExchangeController.java",
+      "sizeBytes": 7611,
+      "sha256": "05623357f8a4d6068347faf6fb1a01b21f780cc21d6351e285afd14297f33a9d"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/auth/AuthController.java",
+      "sizeBytes": 4262,
+      "sha256": "3eb37772340450cbb7a40ebe2ec80ec56020154ffa0f301b81f5715a87fc2268"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/auth/AuthUserResponse.java",
+      "sizeBytes": 845,
+      "sha256": "057d492596043143e97e2e18e9640725ff7ff7ef782e0cb26fb88c467b9736f9"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/auth/LoginRequest.java",
+      "sizeBytes": 567,
+      "sha256": "319c0c7855218417dcfcff55c6d98ab86d208f8fae464ae7d2e879eec866e0fa"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/auth/LoginResponse.java",
+      "sizeBytes": 110,
+      "sha256": "7c896203a578e074ed212173ab29c95bcc303be29f84f5eea1f3774424353231"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/ApiErrorResponse.java",
+      "sizeBytes": 1054,
+      "sha256": "c9e3e043590c9c097dc588d0356a047695d1a88fa24ea607d51c9baee5cfd5b9"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/ApiException.java",
+      "sizeBytes": 1177,
+      "sha256": "19c20e8ff2289e287babd4ae00187ee8dd94a1fbcefe7f1c899a35e4b209908a"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/BadRequestApiException.java",
+      "sizeBytes": 460,
+      "sha256": "32e527914b0ccbc5ede265995046f0bdeed3449f00b8799df66ea308b34a95f3"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/ConflictApiException.java",
+      "sizeBytes": 266,
+      "sha256": "9a301e624c8bc1a2c69b1fc9f078701166669ae605b6236ecb175f11c75e950c"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/ForbiddenApiException.java",
+      "sizeBytes": 269,
+      "sha256": "d08ebbeb3ade94f8e2ee178a49a87f0946242de100e8a5b903f734671fcfffe5"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/GlobalExceptionHandler.java",
+      "sizeBytes": 9009,
+      "sha256": "ea918af343f698c2317f65cf53db5359d58c07cb1c3e24c0ed5b510beec7f157"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/NotFoundApiException.java",
+      "sizeBytes": 267,
+      "sha256": "1eeef70073d2acf2f5f05f428b2b9452c9298dc3eb8fa2b5576f80ac29a44d75"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/UnauthorizedApiException.java",
+      "sizeBytes": 278,
+      "sha256": "318501d4712d4bd78a883b0a4a9dcf309aaf57146279e03f0938d563cfbb3984"
+    },
+    {
+      "path": "backend/src/main/java/com/syntheticexchange/web/error/UnprocessableEntityApiException.java",
+      "sizeBytes": 505,
+      "sha256": "f599f204bf9da585d6686ad835e0e681d0097ccded3d2b847e8101029fbf35df"
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "sizeBytes": 1033,
+      "sha256": "0c322aaad2585f85f15bb1f190c152e1cdadb158f420de5d884ebc8b4a71d11a"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__create_core_schema.sql",
+      "sizeBytes": 7133,
+      "sha256": "888684669d46510cb7a3d33bad298008602e3605e5968d2efc742bb15515166a"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__seed_synthetic_demo.sql",
+      "sizeBytes": 2837,
+      "sha256": "082dfddd952513231fc28f1646647cf20ce6ce9bc890e793a0f95562f5bf17df"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__consent_semantics_and_system_auditor.sql",
+      "sizeBytes": 2410,
+      "sha256": "dbfe3494a64c9069975a8e633e85f6479f9b4cdbe25819c295b04d44bd460703"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__consent_source_and_organization_evidence.sql",
+      "sizeBytes": 757,
+      "sha256": "bd90e70c141e61737c2550d0e3471ef4019f0a3dea2cf558608fb151fc3556e4"
+    },
+    {
+      "path": "backend/src/test/java/com/syntheticexchange/security/AuthenticationIntegrationTest.java",
+      "sizeBytes": 13008,
+      "sha256": "0dc30365a230604054ab119d8d8c95cd3919097f6cc00bb1b55b0da493d3ef58"
+    },
+    {
+      "path": "backend/src/test/java/com/syntheticexchange/security/RoleAuthorizationIntegrationTest.java",
+      "sizeBytes": 8580,
+      "sha256": "379ace8496f5933ccf6ab4946427f6283aef62914be2ea07107c989ba0dfdd18"
+    },
+    {
+      "path": "backend/src/test/java/com/syntheticexchange/service/AuditServiceIntegrationTest.java",
+      "sizeBytes": 15768,
+      "sha256": "0572f4126c9512192f00881eb7de1b1d58d9bc43ca55e84f51d8843d7915817a"
+    },
+    {
+      "path": "backend/src/test/java/com/syntheticexchange/service/EnvelopeCryptoServiceIntegrationTest.java",
+      "sizeBytes": 10471,
+      "sha256": "ab7a454ab9a88fc67f5f67505be5916eb5f9aa3513609cc3f74a9c98735d47de"
+    },
+    {
+      "path": "backend/src/test/java/com/syntheticexchange/service/FhirServicesIntegrationTest.java",
+      "sizeBytes": 24981,
+      "sha256": "9c63e99f3670daf2fb296264518b6f4c69a576935040c1962fd68e66d4f8d344"
+    },
+    {
+      "path": "backend/src/test/java/com/syntheticexchange/workflow/ExchangeWorkflowIntegrationTest.java",
+      "sizeBytes": 39958,
+      "sha256": "484df992ddbf828be81a9be2a44e0756e70a67bb2e67f133bf5c100cbce599df"
+    },
+    {
+      "path": "backend/src/test/resources/application-test.yml",
+      "sizeBytes": 628,
+      "sha256": "9e4ad5de248966fad43f703e9cc4f7ee0c6b10312ad72e919e8d5aa7fee59211"
+    },
+    {
+      "path": "design-qa.md",
+      "sizeBytes": 2431,
+      "sha256": "5d2191fe5679140f68a09dcefccb3b060cecfbb4f00aae95da7270664662d295"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sizeBytes": 2015,
+      "sha256": "4b2fb17af01d8a576daba2eb4eb405e58d9cee0ba33fb890e058d38be408a691"
+    },
+    {
+      "path": "docs/academic-origin/CS599_Project_Proposal_Redacted.pdf",
+      "sizeBytes": 147776,
+      "sha256": "d5233682962c5c8ac4d7247d546200bb64eae99a392c043537b27f9dbfdc7eee"
+    },
+    {
+      "path": "docs/academic-origin/README.md",
+      "sizeBytes": 1558,
+      "sha256": "2b9a219fd7d89535bb147f88bd48a66f92b5d82ff65168e27a357f8a5a961b5d"
+    },
+    {
+      "path": "frontend/.dockerignore",
+      "sizeBytes": 43,
+      "sha256": "12bb140a74952566f199b302d1369e6b8a34316dbbd82fe25a2fd6445a65299d"
+    },
+    {
+      "path": "frontend/.env.example",
+      "sizeBytes": 184,
+      "sha256": "291793ca17c5de73988a2ceee7a4569e288843902dee01680ee9d7719b8b320c"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "sizeBytes": 62,
+      "sha256": "c4d5e359985d60029103c44b69296ad52cf8a40fdab9b5c92fa2ae89f9d6f19f"
+    },
+    {
+      "path": "frontend/Dockerfile",
+      "sizeBytes": 405,
+      "sha256": "0cec857f33859da3aae9d22c37dda01efda336364edaa2c07c2ae7141938c755"
+    },
+    {
+      "path": "frontend/UI_DEMONSTRATION.md",
+      "sizeBytes": 6999,
+      "sha256": "27709718ebaadc2ee377634bcc9aed85bdac6895b882c3accd9155c5554a3f46"
+    },
+    {
+      "path": "frontend/e2e/validation-evidence.e2e.ts",
+      "sizeBytes": 30885,
+      "sha256": "484a6bfbd58a74cc2cf71c3ec18d371fc1c856aa67aa0838a2b87d829f5a3510"
+    },
+    {
+      "path": "frontend/eslint.config.js",
+      "sizeBytes": 1089,
+      "sha256": "883e2fe54925faba04dc25a2d4229c2ad8004b12f877013456a5423e84ca5fb1"
+    },
+    {
+      "path": "frontend/index.html",
+      "sizeBytes": 500,
+      "sha256": "0813306a389d42696a9132ea9409a2299054c8b4c90ecdca4420d83ea4692dcd"
+    },
+    {
+      "path": "frontend/nginx.conf",
+      "sizeBytes": 931,
+      "sha256": "42884e4cdc1044c4a9c4a17fcf93684ad9775f27d748cc48380ba3a14d122b6c"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sizeBytes": 202362,
+      "sha256": "4bed6b1aac9fa624de0d53b019d2ec6c72fd99b8f41d84e7e3c74688cfd031e6"
+    },
+    {
+      "path": "frontend/package.json",
+      "sizeBytes": 1276,
+      "sha256": "6b7358c34c61831fe25baeae81a66a99bee3033413525ff712d067ffb2a04ca1"
+    },
+    {
+      "path": "frontend/playwright.validation.config.ts",
+      "sizeBytes": 1283,
+      "sha256": "4fc6b0de5f09aa9c7131035ce3f89baef997d86673abb18035e784c1a1c3dcb2"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "sizeBytes": 625,
+      "sha256": "db9bcca8fc7a081fbb4da70731da9a9b081229edabf5c3971d38469fb7744055"
+    },
+    {
+      "path": "frontend/src/api/client.js",
+      "sizeBytes": 3041,
+      "sha256": "7cd940618914bd90ae90452f7b8b7c4777b5332fe37b8a20ac72aa65982f0696"
+    },
+    {
+      "path": "frontend/src/api/client.test.js",
+      "sizeBytes": 1649,
+      "sha256": "94787fb9d8c73596825b508ca5543e140c36733ac5c6809548033b086124103b"
+    },
+    {
+      "path": "frontend/src/auth/AuthContext.jsx",
+      "sizeBytes": 2035,
+      "sha256": "d83787b426ece3d97fc27815d1d2fea4274b13d6adb931ca85388afbb83572b3"
+    },
+    {
+      "path": "frontend/src/components/AppShell.jsx",
+      "sizeBytes": 9986,
+      "sha256": "4f8bdefb4ec31ef25479697a7829f67f5d6b1b9a7fc89ce259f438ed14a8238b"
+    },
+    {
+      "path": "frontend/src/components/AppShell.test.jsx",
+      "sizeBytes": 2989,
+      "sha256": "7bcf97c7ae412db2d3819602a7c07de6dd47f180e0f6bca00d47e489c1957bcc"
+    },
+    {
+      "path": "frontend/src/components/AuditTimeline.jsx",
+      "sizeBytes": 2686,
+      "sha256": "728d06899a1dfd94bf169be785412414a777ccb44002bc59bc3512e02ceade64"
+    },
+    {
+      "path": "frontend/src/components/AuditTimeline.test.jsx",
+      "sizeBytes": 1364,
+      "sha256": "dc9e7787363552c8ae329aa0d0f7e84690a788bb0f047db27da99d24be7eaf7a"
+    },
+    {
+      "path": "frontend/src/components/BlockedAccess.jsx",
+      "sizeBytes": 899,
+      "sha256": "dd9be3101af12fe75e7130284dbb948f35120f546d291021f34ae3861825f9df"
+    },
+    {
+      "path": "frontend/src/components/BlockedAccess.test.jsx",
+      "sizeBytes": 1146,
+      "sha256": "b6a45ebea1c7bad5598141dc235ce226aef977a46dff1e3f82ba3974619132ae"
+    },
+    {
+      "path": "frontend/src/components/ConfirmDialog.jsx",
+      "sizeBytes": 2900,
+      "sha256": "38151b42f8594790226c8bc97eb74c55390413e85aaca95b99e34e5952a0030c"
+    },
+    {
+      "path": "frontend/src/components/ConsentTable.jsx",
+      "sizeBytes": 5331,
+      "sha256": "f58ee7f9feafa128374b1bfb376c7b0ecaa3a7e39f2edcdd7a2393e4a362dcd8"
+    },
+    {
+      "path": "frontend/src/components/ConsentTable.test.jsx",
+      "sizeBytes": 1782,
+      "sha256": "1c1e23e2382f5f1fe00152296e5887e2899452b159f97af81128224f342b45ac"
+    },
+    {
+      "path": "frontend/src/components/Dashboard.jsx",
+      "sizeBytes": 12362,
+      "sha256": "da5acf7b164eeb23260b016cf16da6a64b1c2bca66939884e3f6940bf09a047d"
+    },
+    {
+      "path": "frontend/src/components/Dashboard.test.jsx",
+      "sizeBytes": 3821,
+      "sha256": "fa32772672726f922de4e4cb88317af5117d508e613983d9a824480cc81adbae"
+    },
+    {
+      "path": "frontend/src/components/DetailDrawer.jsx",
+      "sizeBytes": 2489,
+      "sha256": "abb6a0b080d143bccda5e6d7de03a1a7664ccf819edc0706c50b63dec39674c4"
+    },
+    {
+      "path": "frontend/src/components/DetailDrawer.test.jsx",
+      "sizeBytes": 1666,
+      "sha256": "42efd787d94c23d575df500e288fb16da48573606d874907704ec6b980c46e2b"
+    },
+    {
+      "path": "frontend/src/components/EmptyState.jsx",
+      "sizeBytes": 423,
+      "sha256": "1cd6763200b8bc57c6b68860998116997562971ccd7dd6a67c1e2ab3269c4792"
+    },
+    {
+      "path": "frontend/src/components/FhirJsonViewer.jsx",
+      "sizeBytes": 1545,
+      "sha256": "bd6506ba9ebcfa9569ec8e5a7698ff5adef61a950acfdc37a1f926257021f456"
+    },
+    {
+      "path": "frontend/src/components/FhirJsonViewer.test.jsx",
+      "sizeBytes": 937,
+      "sha256": "5f261cd09304a766515af954bdff4e5e47c7ad561fedad2d12d2b848b3c10f8a"
+    },
+    {
+      "path": "frontend/src/components/Icon.jsx",
+      "sizeBytes": 1398,
+      "sha256": "6fd93de64acc53b693396fb3e69a38d9bee6c66709669953b4aca0ef84a81514"
+    },
+    {
+      "path": "frontend/src/components/InlineNotice.jsx",
+      "sizeBytes": 394,
+      "sha256": "003de23779c5deffcc7da514bdda023ba3130355894780ee709b5d43fc52da39"
+    },
+    {
+      "path": "frontend/src/components/LoginPage.jsx",
+      "sizeBytes": 4229,
+      "sha256": "379e616e9a7e0ca4e9199c7dbd9288e09c4f3666a543a5b636155fb8e5b4dae8"
+    },
+    {
+      "path": "frontend/src/components/LoginPage.test.jsx",
+      "sizeBytes": 2325,
+      "sha256": "9d295ab2e84d804a36a83beefc98c06e80f887888e4de49a9be66564a60a8636"
+    },
+    {
+      "path": "frontend/src/components/ReadinessCards.jsx",
+      "sizeBytes": 9921,
+      "sha256": "5d2ed3bd813c88c6f4bdeb50272095047dfe315e9bf4e435ead5dd677a959f4b"
+    },
+    {
+      "path": "frontend/src/components/ReadinessCards.test.jsx",
+      "sizeBytes": 4391,
+      "sha256": "09067b84d23b03d4563c577bd783d8f47d7fdc55e34f6caa173355ace999f4fc"
+    },
+    {
+      "path": "frontend/src/components/RecordFilters.jsx",
+      "sizeBytes": 4206,
+      "sha256": "dae5ddd351196e741b4aecc5a2a5fb0f014c60dffcf6f0792d25d1c1df38d3eb"
+    },
+    {
+      "path": "frontend/src/components/SkeletonTable.jsx",
+      "sizeBytes": 388,
+      "sha256": "4ad8b7eae6efb783c4db6353e85b2c29d2ae99782f65a3e61acbc6c8c82f6f4d"
+    },
+    {
+      "path": "frontend/src/components/StatusPill.jsx",
+      "sizeBytes": 982,
+      "sha256": "818ab3e20f58b9af4162e0058be66c7c83fd2a961c1c2ecfd6e73a5e846c4e02"
+    },
+    {
+      "path": "frontend/src/components/StatusPill.test.jsx",
+      "sizeBytes": 723,
+      "sha256": "45eec8ae06d7f408ee528df8d86ccecfecfdb2bcf163673fb903cfc16add59e9"
+    },
+    {
+      "path": "frontend/src/components/StatusStepper.jsx",
+      "sizeBytes": 1382,
+      "sha256": "41a59ae29707fc0ba326e8441f61a06ac23ca74a9ed5fa466b435723254584e0"
+    },
+    {
+      "path": "frontend/src/components/StatusStepper.test.jsx",
+      "sizeBytes": 820,
+      "sha256": "4c96a2ed8f1e887d9c960c1ab65e245cfce9d45dad5a454db264c8590fac7aa5"
+    },
+    {
+      "path": "frontend/src/components/ToastProvider.jsx",
+      "sizeBytes": 1679,
+      "sha256": "2f824346e83a60c400ff379682b799107c3db8e7385fbe3c3c07c7a84c3a46cf"
+    },
+    {
+      "path": "frontend/src/components/TransferDetail.jsx",
+      "sizeBytes": 6169,
+      "sha256": "7e2c00324b4c155917acbff1276f539a0c20be109ca2e8ad72bb1c6b672c3188"
+    },
+    {
+      "path": "frontend/src/components/TransferDetail.test.jsx",
+      "sizeBytes": 1602,
+      "sha256": "6cba9156c3cb73a7e328170294d7cb15cc0b62587cf8f33c5f339dc00b5b87a1"
+    },
+    {
+      "path": "frontend/src/components/TransferTable.jsx",
+      "sizeBytes": 12272,
+      "sha256": "49fa2963fbd5d2124be1f8a7a00fb7a549d203e14c90b6b3a1cf38dc6a72e8dc"
+    },
+    {
+      "path": "frontend/src/components/TransferTable.test.jsx",
+      "sizeBytes": 6726,
+      "sha256": "c3d954f336a0e417ddb23ddcfc2c5b6aa46afe3fa34230f945581bd6d9df8d68"
+    },
+    {
+      "path": "frontend/src/components/ValidationResults.jsx",
+      "sizeBytes": 3220,
+      "sha256": "1c6b9631ae675f72a40cc56241a5715931abde76092411e0130981c02b3e877d"
+    },
+    {
+      "path": "frontend/src/constants.js",
+      "sizeBytes": 7912,
+      "sha256": "030ac63c2fc739f485652832c5a754c4bd896c99369b2f89ab1c8f0b0ec98724"
+    },
+    {
+      "path": "frontend/src/constants.test.js",
+      "sizeBytes": 1364,
+      "sha256": "0d1cc57f432f9598f0d19727f5685f55eaed08d0b1d32df31631e841aed1f60e"
+    },
+    {
+      "path": "frontend/src/features/AuditorWorkspace.jsx",
+      "sizeBytes": 16770,
+      "sha256": "55444fb06ac91c3b9d13e8522cea3d4fe081664355641e62ace47bb01333a24d"
+    },
+    {
+      "path": "frontend/src/features/AuditorWorkspace.test.jsx",
+      "sizeBytes": 5209,
+      "sha256": "18cac6c59109bde59a5fb217a147cf995f4052e1dc897131694658ffeb0d812d"
+    },
+    {
+      "path": "frontend/src/features/FacilityAWorkspace.jsx",
+      "sizeBytes": 14478,
+      "sha256": "109add9a1786a4879f47e3c177d9afae669940662de75025ddcc6e48c1ae3c0c"
+    },
+    {
+      "path": "frontend/src/features/FacilityAWorkspace.test.jsx",
+      "sizeBytes": 4893,
+      "sha256": "79920007a63dd3aa224a4b156cc94120119e9496df4adffb55c7264e5f787679"
+    },
+    {
+      "path": "frontend/src/features/FacilityBWorkspace.jsx",
+      "sizeBytes": 6526,
+      "sha256": "76ccc227c1d1627a2b5f44883bb5409895ad378a3844ed6f4c516464e5e889bc"
+    },
+    {
+      "path": "frontend/src/features/FacilityBWorkspace.test.jsx",
+      "sizeBytes": 2573,
+      "sha256": "3bf90a07935718e7781f38165d37bc38f91aca045223a87f93ae2a73696cbf3b"
+    },
+    {
+      "path": "frontend/src/features/FhirValidationWorkspace.jsx",
+      "sizeBytes": 7695,
+      "sha256": "2eab801f6bbbc5404e5b4303b3df9139df6809dfec5ee442794f4ef0337eaf2b"
+    },
+    {
+      "path": "frontend/src/features/FhirValidationWorkspace.test.jsx",
+      "sizeBytes": 5019,
+      "sha256": "b116d9666168ccf1f6e94e89167c204af6f69f0cbf74fc5e3a4a70d1c86402aa"
+    },
+    {
+      "path": "frontend/src/features/OverviewWorkspace.jsx",
+      "sizeBytes": 18716,
+      "sha256": "6cf98a91257b471530a6b0201122003880fddd812a69a34d93c7f3500bcfbff9"
+    },
+    {
+      "path": "frontend/src/features/OverviewWorkspace.test.jsx",
+      "sizeBytes": 3372,
+      "sha256": "c460cabfa957f8665ec5a5bda45391aa09db3453fcde1be203747a64bbf3128a"
+    },
+    {
+      "path": "frontend/src/features/PatientWorkspace.jsx",
+      "sizeBytes": 11013,
+      "sha256": "9e5dc9b611de8e9e4396e7c3c0d667e944862f3598d9f284765f766a1d5d8773"
+    },
+    {
+      "path": "frontend/src/features/PatientWorkspace.test.jsx",
+      "sizeBytes": 5295,
+      "sha256": "e67e54b2d048015c3091fd82b6ae5f4d9aed996c133698df8df98eaf9a05822b"
+    },
+    {
+      "path": "frontend/src/features/ReadinessWorkspace.jsx",
+      "sizeBytes": 1248,
+      "sha256": "3d4e8a7efc20ca295af14a4befe8fd70fa66b45a3bb667ff0396929063265276"
+    },
+    {
+      "path": "frontend/src/features/ReadinessWorkspace.test.jsx",
+      "sizeBytes": 1077,
+      "sha256": "ff6f16bdc89f4e8668f2dd360bd41ab02c5e71136c462ba846870b604d200099"
+    },
+    {
+      "path": "frontend/src/features/RoleWorkspace.jsx",
+      "sizeBytes": 2655,
+      "sha256": "44e5eea10806f109e95e5c4e4d3e3a3f03430c275cadf691e5c594c4af0ff028"
+    },
+    {
+      "path": "frontend/src/features/RoleWorkspace.test.jsx",
+      "sizeBytes": 1460,
+      "sha256": "19ca5c8936cae997aeb9dfec4ab57ec26df730c6a8fc2a71aafa37416c4df0e7"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "sizeBytes": 529,
+      "sha256": "3580d3fbc91ddb4d509bf2d4e386bb1f22fa88cab0c1cd52923493142cf43621"
+    },
+    {
+      "path": "frontend/src/styles/base.css",
+      "sizeBytes": 3286,
+      "sha256": "03bd09d1917e87d4293eb2938d717f8e7b1f3894b7d44635684f1758bd71a130"
+    },
+    {
+      "path": "frontend/src/styles/components.css",
+      "sizeBytes": 50423,
+      "sha256": "c17cffa94574cfd8b89257d9387d0fb51643e2c3f54e20cb51733c33cd2d1fb2"
+    },
+    {
+      "path": "frontend/src/styles/layout.css",
+      "sizeBytes": 6405,
+      "sha256": "c9d0bd1f55990640617ab5f2c1dfe72019239fda0d1608f13e39704500187d4f"
+    },
+    {
+      "path": "frontend/src/styles/tokens.css",
+      "sizeBytes": 2985,
+      "sha256": "c240115de89f053b51464074dc0de453d9b5895df5d78985d3e3e6be59c96bb0"
+    },
+    {
+      "path": "frontend/src/test/setup.js",
+      "sizeBytes": 150,
+      "sha256": "268e7200d092daa3225eb06790ed72842e5d3234a53980c90ff463d7b81528d3"
+    },
+    {
+      "path": "frontend/src/utils.js",
+      "sizeBytes": 5436,
+      "sha256": "5f8f7f0c1773155937f3e8cf7ac5b6c470fc13c6a29f78981de0f5cd5fcb9058"
+    },
+    {
+      "path": "frontend/src/utils.test.js",
+      "sizeBytes": 1049,
+      "sha256": "b75036df11e744fccdf5d74a150da97a6415bfee3430ebdc202ea3bc083d6284"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "sizeBytes": 521,
+      "sha256": "cf2d0d67dd163bff2f681674e8e47aa0d01e6889d0161b923cebc7a7a5c5c320"
+    },
+    {
+      "path": "scripts/capture-validation-evidence.sh",
+      "sizeBytes": 4129,
+      "sha256": "ef5844fea08659b6891552e361458c6b930bd7aea4e25af483bfab689d408846"
+    },
+    {
+      "path": "scripts/create-release.sh",
+      "sizeBytes": 6839,
+      "sha256": "9f892a7aa1c4ba39d3789c6bfcd71deea4e6695a8a6b2869835b507eb2d0f33b"
+    },
+    {
+      "path": "scripts/validation-evidence-manifest.mjs",
+      "sizeBytes": 9187,
+      "sha256": "8b3096cb64017056581f5ae91ecf9d0de7b269df2eba3a2ca20d5690fb09f4c9"
+    },
+    {
+      "path": "scripts/verify-live-workflows.sh",
+      "sizeBytes": 21059,
+      "sha256": "fffd667d4ba9a54abf5e804becfca3124517c75e8f78169fb5485496c6cef934"
+    }
+  ]
+}
