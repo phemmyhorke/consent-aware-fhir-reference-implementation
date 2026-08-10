@@ -61,8 +61,8 @@
     },
     {
       "path": "IMPLEMENTATION_REPORT.md",
-      "sizeBytes": 6127,
-      "sha256": "b0ff38f87eb72072a5071f272231760e973e06f5b2d304a49fe1342d94b7514b"
+      "sizeBytes": 6663,
+      "sha256": "9e5549405f066aa0d0206cc7040740252d098c104766c6631f69ce70ac80144f"
     },
     {
       "path": "LICENSE",
@@ -86,8 +86,8 @@
     },
     {
       "path": "README.md",
-      "sizeBytes": 10734,
-      "sha256": "e2f2aa6a47f27b2e75cb36be164864efd7cc78ede48837071062bf76773dabe5"
+      "sizeBytes": 11270,
+      "sha256": "b19b66e74e3df94c9244c4ea1e49dad660be29f9e210acb64fad96a45124d2b4"
     },
     {
       "path": "RELEASE_IMPLEMENTATION_PLAN.md",
@@ -101,8 +101,8 @@
     },
     {
       "path": "SECURITY.md",
-      "sizeBytes": 10781,
-      "sha256": "6bfee0466eaf502e5e81422c57598356bbe2536f6649f53847ec7af83e38fa25"
+      "sizeBytes": 11349,
+      "sha256": "5069077bf21bf58eb4255ea4043323c33165f967caa6bbbf8119d6da40e2397a"
     },
     {
       "path": "TEST_REPORT.md",

@@ -110,3 +110,13 @@ Detailed commands and limitations are in `TEST_REPORT.md`.
 - Local demonstration ports do not configure production TLS.
 - AI-assisted development does not replace independent technical review.
 - Automated tests and screenshots do not establish complete security, privacy, accessibility, or clinical usability.
+- Bounded patient-directed consent is implemented for adult, self-directed
+  synthetic scenarios only.
+- Minors, delegated or surrogate consent, and guardianship arrangements are
+  not implemented.
+- Emergency or break-glass override is not implemented.
+- Jurisdiction-specific consent adjudication is not implemented; no
+  state-law or cross-jurisdiction rule engine is present.
+- Comprehensive sensitivity segmentation, including behavioral health,
+  substance use, HIV status, and reproductive-care categories, is not
+  implemented.

@@ -245,6 +245,16 @@ This project claims HAPI FHIR R4 parsing and validation only. It does not claim 
 - Prototype key custody is not a substitute for managed KMS/HSM controls.
 - Automated accessibility checks are not an external WCAG certification.
 - The repository has not been clinically validated or approved for regulated deployment.
+- Bounded patient-directed consent is implemented for adult, self-directed
+  synthetic scenarios only.
+- Minors, delegated or surrogate consent, and guardianship arrangements are
+  not implemented.
+- Emergency or break-glass override is not implemented.
+- Jurisdiction-specific consent adjudication is not implemented; no
+  state-law or cross-jurisdiction rule engine is present.
+- Comprehensive sensitivity segmentation, including behavioral health,
+  substance use, HIV status, and reproductive-care categories, is not
+  implemented.
 
 See [SECURITY.md](SECURITY.md), [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md), and [frontend/UI_DEMONSTRATION.md](frontend/UI_DEMONSTRATION.md) for more detail.
 

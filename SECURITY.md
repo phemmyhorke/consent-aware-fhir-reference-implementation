@@ -108,6 +108,19 @@ Do not test against systems or accounts you do not own or have explicit permissi
 
 This demo has not been established as compliant with HIPAA, HITECH, 42 CFR Part 2, GDPR, SOC 2, HITRUST, or any payer, provider, regional, or national interoperability program. It does not provide a Business Associate Agreement, clinical safety case, records-retention policy, or legal basis for processing real patient data.
 
+### Consent-scope limitations
+
+- Bounded patient-directed consent is implemented for adult, self-directed
+  synthetic scenarios only.
+- Minors, delegated or surrogate consent, and guardianship arrangements are
+  not implemented.
+- Emergency or break-glass override is not implemented.
+- Jurisdiction-specific consent adjudication is not implemented; no
+  state-law or cross-jurisdiction rule engine is present.
+- Comprehensive sensitivity segmentation, including behavioral health,
+  substance use, HIV status, and reproductive-care categories, is not
+  implemented.
+
 Production adoption would require, at minimum, environment-specific architecture and legal review plus controls not present here, including:
 
 - TLS for every external and service-to-service connection;
