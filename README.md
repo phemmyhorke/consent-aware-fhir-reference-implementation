@@ -1,24 +1,81 @@
-# Consent-Aware FHIR Exchange Prototype
-
-Consent-Aware FHIR Exchange Prototype is an executable, synthetic-data-only reference implementation for consent-gated exchange of FHIR R4 information between organizations. A React frontend, Spring Boot backend, and PostgreSQL database implement bounded patient consent, organization-aware authorization, protected package handling, FHIR validation, and correlated AuditEvent and Provenance records.
+# Consent-Aware FHIR Exchange — Reference Implementation
 
 > **SYNTHETIC DATA ONLY — NOT FOR CLINICAL USE**
 
+An executable, synthetic-data-only reference implementation demonstrating how patient-directed consent can be evaluated and enforced at the application layer before FHIR R4 information is exchanged between organizations.
+
+The implementation uses a React frontend, Spring Boot backend, PostgreSQL database, and HAPI FHIR R4 to demonstrate bounded patient consent, organization-aware authorization, protected package handling, FHIR validation, and correlated AuditEvent and Provenance records.
+
 This is research and engineering software. It is not production clinical software, a medical device, a regulatory compliance attestation, a certification, or evidence of deployment or adoption by a healthcare organization. Never enter real patient information.
 
-## Project design, authorship, and AI-assisted development
+## The problem this project explores
 
-I, **Femi Oke**, conceived and designed the project concept, system architecture, bounded consent model, organization-aware authorization requirements, validation strategy, and release scope. I directed implementation, integration, testing, documentation, and release approval.
+FHIR R4 provides a structured way to represent a patient's consent directive. Representing consent, however, is different from enforcing it.
 
-AI-assisted software-engineering tools supported code drafting, refactoring, test development, documentation, and interface iteration under my direction. I reviewed, revised, integrated, tested, and approved the resulting work.
+This implementation focuses on that enforcement boundary.
 
-See [`PROJECT_DESIGN_AND_AUTHORSHIP.md`](PROJECT_DESIGN_AND_AUTHORSHIP.md), [`AI_ASSISTED_DEVELOPMENT.md`](AI_ASSISTED_DEVELOPMENT.md), and [`AUTHORS.md`](AUTHORS.md).
+Before protected information can be delivered or accessed, the application evaluates whether the request is permitted for the specific patient, requesting organization, recipient organization, purpose of use, resource scope, consent period, and current consent status.
 
-## Academic foundation
+The goal is not only to demonstrate that an authorized exchange succeeds. It is also to demonstrate that exchanges which should not proceed are blocked in a traceable and testable way.
 
-This release continues the healthcare-data interoperability project direction I began in 2024 through my Western Illinois University M.S. in Computer Science graduate project. The contemporaneous proposal focused on secure FHIR-based data integration, patient-controlled information sharing, encryption, consent, interoperability, implementation, testing, and validation.
+## What the implementation demonstrates
 
-See [`ACADEMIC_ORIGIN.md`](ACADEMIC_ORIGIN.md), [`PROJECT_PROVENANCE.md`](PROJECT_PROVENANCE.md), and the privacy-redacted proposal in [`docs/academic-origin/`](docs/academic-origin/).
+- Patient-directed consent approval, denial, expiration, and revocation
+- Organization-aware authentication and authorization
+- Purpose-of-use and FHIR resource-scope enforcement
+- HAPI FHIR R4 Bundle generation, parsing, and validation
+- Protected inter-organizational package delivery and integrity verification
+- FHIR AuditEvent and Provenance generation
+- Role-aware facility, patient, recipient, and auditor experiences
+- Negative authorization paths for revoked, denied, expired, unauthenticated, wrong-organization, and out-of-scope requests
+- Reproducible automated and live-workflow validation
+
+## Visual walkthrough
+
+### 1. Patient reviews a scoped consent request
+
+![Patient consent review](artifacts/validation-evidence/hd/03-patient-consent-review.png)
+
+### 2. Revoked consent blocks subsequent access
+
+![Access blocked after revocation](artifacts/validation-evidence/hd/11-access-blocked-after-revocation.png)
+
+### 3. Decisions and system activity remain auditable
+
+![Audit timeline](artifacts/validation-evidence/hd/14-audit-timeline.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U["Facility, patient, or auditor browser"] --> F["Role-aware React workspace"]
+    F -->|"JWT API calls"| B["Spring Boot API"]
+    B --> I["Database-backed authenticated principal"]
+    B --> C["Consent and object authorization"]
+    B --> V["HAPI FHIR R4 validation"]
+    B --> E["Protected transfer package"]
+    B --> A["FHIR AuditEvent and application audit trail"]
+    I --> P[("PostgreSQL")]
+    C --> P
+    E --> P
+    A --> P
+```
+
+JWT `sub` identifies a database-backed user. The backend reloads role and organization or patient scope from PostgreSQL rather than trusting browser-supplied identity fields. Role-specific navigation is a usability aid; backend authorization remains authoritative.
+
+## Validation at a glance
+
+Recorded validation results are summarized in [TEST_REPORT.md](TEST_REPORT.md):
+
+- **58 backend tests passed** with no failures, errors, or skips
+- **57 frontend tests passed** across 24 files
+- **4 role logins**, all **5 purpose mappings**, and **128 live-workflow assertions** passed
+- **1 deterministic Playwright scenario** produced **19 lossless screenshots**
+- **11 representative axe scans** recorded zero critical or serious blocking violations and zero total violations in the tested DOM states
+
+The live workflow verifier exercises successful exchange as well as denied, expired, and revoked consent; wrong-organization access; invalid-FHIR behavior; and read-only auditor restrictions. Modified-package rejection is covered by backend integration testing.
+
+Automated axe checks are not an accessibility certification and do not replace keyboard, zoom/reflow, screen-reader, high-contrast, cognitive, or clinical-usability review.
 
 ## Technology baseline
 
@@ -29,17 +86,6 @@ See [`ACADEMIC_ORIGIN.md`](ACADEMIC_ORIGIN.md), [`PROJECT_PROVENANCE.md`](PROJEC
 - React 18 and Vite
 - Node.js 22 LTS with npm 10+
 - Vitest, Playwright, and axe-core
-
-## Repository structure
-
-- `DOCUMENTATION_INDEX.md` — navigation index for the release documentation
-- `PROJECT_PROVENANCE.md` — public-repository, evidence, privacy, and versioning boundaries
-- `ACADEMIC_ORIGIN.md` — 2024 academic foundation and progression into the current implementation
-- `PROJECT_DESIGN_AND_AUTHORSHIP.md` and `AI_ASSISTED_DEVELOPMENT.md` — design, implementation direction, validation responsibility, and development-tooling record
-- `backend/` — Spring Boot service, PostgreSQL/Flyway persistence, HAPI FHIR R4 processing, authorization, protected package handling, auditability, and integration tests
-- `frontend/` — React/Vite role-aware interface and component tests
-- `artifacts/validation-evidence/` — 19 lossless validation screenshots, a screenshot manifest, and automated axe results
-- `scripts/` — repeatable workflow verification, screenshot capture, manifest verification, and clean release packaging
 
 ## Quick start with Docker Compose
 
@@ -80,7 +126,7 @@ All seeded accounts use password `demo-password`.
 | Facility B | `facility.b@synthetic.example` | Authorize and access delivered packages |
 | System auditor | `auditor@synthetic.example` | Read-only audit and readiness review |
 
-Role-specific navigation is a usability aid; backend authorization remains authoritative. `SYSTEM_AUDITOR` mutation attempts are rejected by the API.
+`SYSTEM_AUDITOR` mutation attempts are rejected by the API.
 
 ## Demonstration workflow
 
@@ -155,16 +201,6 @@ Repeat the synthetic API workflow while PostgreSQL and both applications are run
 ./scripts/verify-live-workflows.sh
 ```
 
-Recorded validation results are summarized in [TEST_REPORT.md](TEST_REPORT.md):
-
-- 58 backend tests passed with no failures, errors, or skips;
-- 57 frontend tests passed in 24 files;
-- four role logins, all five purpose mappings, and 128 live-workflow assertions passed;
-- one deterministic Playwright scenario produced 19 lossless screenshots; and
-- 11 representative axe scans recorded zero critical or serious blocking violations and zero total violations.
-
-Automated axe checks are not an accessibility certification and do not replace keyboard, zoom/reflow, screen-reader, high-contrast, cognitive, or clinical-usability review.
-
 ## Validation screenshots
 
 List the Playwright suite without creating screenshots:
@@ -192,6 +228,17 @@ Validated outputs:
 - `artifacts/validation-evidence/axe-results.json` — automated accessibility scan records
 - `VALIDATION_SCREENSHOT_INDEX.md` — screenshot descriptions and limitations
 
+## Repository structure
+
+- `DOCUMENTATION_INDEX.md` — navigation index for the release documentation
+- `PROJECT_PROVENANCE.md` — public-repository, evidence, privacy, and versioning boundaries
+- `ACADEMIC_ORIGIN.md` — 2024 academic foundation and progression into the current implementation
+- `PROJECT_DESIGN_AND_AUTHORSHIP.md` and `AI_ASSISTED_DEVELOPMENT.md` — design, implementation direction, validation responsibility, and development-tooling record
+- `backend/` — Spring Boot service, PostgreSQL/Flyway persistence, HAPI FHIR R4 processing, authorization, protected package handling, auditability, and integration tests
+- `frontend/` — React/Vite role-aware interface and component tests
+- `artifacts/validation-evidence/` — 19 lossless validation screenshots, a screenshot manifest, and automated axe results
+- `scripts/` — repeatable workflow verification, screenshot capture, manifest verification, and clean release packaging
+
 ## Create a clean source release
 
 ```bash
@@ -199,25 +246,6 @@ Validated outputs:
 ```
 
 The default output is `consent-aware-fhir-exchange-prototype-v1.0.0.tgz`. The release builder uses an explicit source allowlist and excludes local environments, dependencies, build output, credentials, logs, database state, temporary files, and nested archives.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    U["Facility, patient, or auditor browser"] --> F["Role-aware React workspace"]
-    F -->|"JWT API calls"| B["Spring Boot API"]
-    B --> I["Database-backed authenticated principal"]
-    B --> C["Consent and object authorization"]
-    B --> V["HAPI FHIR R4 validation"]
-    B --> E["Protected transfer package"]
-    B --> A["FHIR AuditEvent and application audit trail"]
-    I --> P[("PostgreSQL")]
-    C --> P
-    E --> P
-    A --> P
-```
-
-JWT `sub` identifies a database-backed user. The backend reloads role and organization or patient scope from PostgreSQL rather than trusting browser-supplied identity fields.
 
 ## Consent and FHIR R4 semantics
 
@@ -245,18 +273,33 @@ This project claims HAPI FHIR R4 parsing and validation only. It does not claim 
 - Prototype key custody is not a substitute for managed KMS/HSM controls.
 - Automated accessibility checks are not an external WCAG certification.
 - The repository has not been clinically validated or approved for regulated deployment.
-- Bounded patient-directed consent is implemented for adult, self-directed
-  synthetic scenarios only.
-- Minors, delegated or surrogate consent, and guardianship arrangements are
-  not implemented.
+- Bounded patient-directed consent is implemented for adult, self-directed synthetic scenarios only.
+- Minors, delegated or surrogate consent, and guardianship arrangements are not implemented.
 - Emergency or break-glass override is not implemented.
-- Jurisdiction-specific consent adjudication is not implemented; no
-  state-law or cross-jurisdiction rule engine is present.
-- Comprehensive sensitivity segmentation, including behavioral health,
-  substance use, HIV status, and reproductive-care categories, is not
-  implemented.
+- Jurisdiction-specific consent adjudication is not implemented; no state-law or cross-jurisdiction rule engine is present.
+- Comprehensive sensitivity segmentation, including behavioral health, substance use, HIV status, and reproductive-care categories, is not implemented.
 
 See [SECURITY.md](SECURITY.md), [IMPLEMENTATION_REPORT.md](IMPLEMENTATION_REPORT.md), and [frontend/UI_DEMONSTRATION.md](frontend/UI_DEMONSTRATION.md) for more detail.
+
+## Project provenance, authorship, and academic foundation
+
+### Project design and authorship
+
+I, **Femi Oke**, conceived and designed the project concept, system architecture, bounded consent model, organization-aware authorization requirements, validation strategy, and release scope. I directed implementation, integration, testing, documentation, and release approval.
+
+See [`PROJECT_DESIGN_AND_AUTHORSHIP.md`](PROJECT_DESIGN_AND_AUTHORSHIP.md) and [`AUTHORS.md`](AUTHORS.md).
+
+### AI-assisted development
+
+AI-assisted software-engineering tools supported code drafting, refactoring, test development, documentation, and interface iteration under my direction. I reviewed, revised, integrated, tested, and approved the resulting work.
+
+See [`AI_ASSISTED_DEVELOPMENT.md`](AI_ASSISTED_DEVELOPMENT.md).
+
+### Academic foundation
+
+This implementation continues the healthcare-data interoperability project direction I began in 2024 through my Western Illinois University M.S. in Computer Science graduate project. The contemporaneous proposal focused on secure FHIR-based data integration, patient-controlled information sharing, encryption, consent, interoperability, implementation, testing, and validation.
+
+See [`ACADEMIC_ORIGIN.md`](ACADEMIC_ORIGIN.md), [`PROJECT_PROVENANCE.md`](PROJECT_PROVENANCE.md), and the privacy-redacted proposal in [`docs/academic-origin/`](docs/academic-origin/).
 
 ## License
 
