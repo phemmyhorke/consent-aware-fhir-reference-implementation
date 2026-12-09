@@ -103,10 +103,11 @@ Prerequisite: Docker Engine or Docker Desktop with Compose v2.
 
 ```bash
 cp .env.example .env
-docker compose --env-file .env up --build
+docker compose --progress plain --env-file .env build
+docker compose --env-file .env up -d --wait --wait-timeout 180
 ```
 
-The first build downloads container images and dependencies and can take several minutes. Wait for the services to become healthy before opening the app. Compose on `main` publishes the frontend, backend and database ports only to `127.0.0.1`.
+The first build downloads container images and Maven and npm dependencies. Allow several minutes, depending on your connection. The build command shows download progress. The startup command waits for all three services to become healthy. If it times out, check `docker compose --env-file .env ps` and `docker compose --env-file .env logs --tail=50`. Compose on `main` publishes the frontend, backend and database ports only to `127.0.0.1`.
 
 Open:
 
@@ -124,7 +125,7 @@ docker compose --env-file .env down
 
 # Optional destructive reset of local synthetic data
 docker compose --env-file .env down -v
-docker compose --env-file .env up --build
+docker compose --env-file .env up -d --wait --wait-timeout 180
 ```
 
 Never reuse `.env.example` values outside an isolated local demonstration.
