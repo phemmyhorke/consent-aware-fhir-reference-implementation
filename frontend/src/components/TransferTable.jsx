@@ -59,7 +59,7 @@ function receivedEvidence(transfer, evidence = {}) {
   return {
     integrity: integrityState === 'VERIFIED' ? 'Verified on access' : transfer.bundleHash ? 'Digest recorded' : 'Not available',
     validation: validationState === 'VALID' ? 'Valid on access' : isDeliveredPackage(transfer) ? 'Validated for delivery' : 'Not available',
-    access: accessState === 'ACCESSED' || transfer.status === 'ACCESSED' || transfer.accessedAt ? 'Accessed' : 'Not yet opened',
+    access: accessState === 'ACCESSED' || transfer.status === 'ACCESSED' || transfer.accessedAt ? 'Previously accessed' : 'Not yet opened',
   };
 }
 
@@ -179,7 +179,7 @@ export function TransferTable({ transfers, consents = [], evidenceByTransfer = {
               {mode !== 'received' && <th scope="col">Resource scope</th>}
               <th scope="col">Consent</th>
               <th scope="col">Transfer</th>
-              {mode === 'received' && <><th scope="col">Integrity</th><th scope="col">FHIR validation</th><th scope="col">Access</th></>}
+              {mode === 'received' && <><th scope="col">Integrity</th><th scope="col">FHIR validation</th><th scope="col">Access history</th></>}
               <th scope="col">{mode === 'received' ? 'Delivered' : 'Created'}</th>
               <th scope="col">Actions</th>
             </tr></thead>
@@ -212,7 +212,7 @@ export function TransferTable({ transfers, consents = [], evidenceByTransfer = {
                     </td>}
                     <td data-label="Consent">{consentStatus ? <StatusPill status={consentStatus === 'PENDING' ? 'CONSENT_PENDING' : consentStatus} /> : <span className="muted">Not available</span>}</td>
                     <td data-label="Transfer"><StatusPill status={transfer.status} /></td>
-                    {mode === 'received' && <><td data-label="Integrity"><strong>{evidence.integrity}</strong></td><td data-label="FHIR validation"><strong>{evidence.validation}</strong></td><td data-label="Access"><strong>{evidence.access}</strong></td></>}
+                    {mode === 'received' && <><td data-label="Integrity"><strong>{evidence.integrity}</strong></td><td data-label="FHIR validation"><strong>{evidence.validation}</strong></td><td data-label="Access history"><strong>{evidence.access}</strong></td></>}
                     <td data-label={mode === 'received' ? 'Delivered' : 'Created'}><time dateTime={relevantDate(transfer, mode)}>{formatDate(relevantDate(transfer, mode))}</time></td>
                     <td className={`data-table__actions data-table__actions--${rowAction ? 'multi' : 'single'}`}>
                       {rowAction}

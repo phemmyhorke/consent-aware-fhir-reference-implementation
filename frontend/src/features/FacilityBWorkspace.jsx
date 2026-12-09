@@ -23,8 +23,8 @@ function resourceSummary(bundle, transfer) {
 function ReceivedPackageSummary({ transfer, consent, accessResult }) {
   const bundle = bundleFrom(accessResult);
   const resources = resourceSummary(bundle, transfer);
-  const consentStatus = accessResult?.consentState || consent?.status || transfer.consentStatus;
-  const accessStatus = accessResult?.accessStatus || (transfer.status === 'ACCESSED' || transfer.accessedAt ? 'ACCESSED' : 'NOT_ACCESSED');
+  const consentStatus = consent?.status || transfer.consentStatus || accessResult?.consentState;
+  const previouslyAccessed = accessResult?.accessStatus === 'ACCESSED' || transfer.status === 'ACCESSED' || Boolean(transfer.accessedAt);
   const integrity = accessResult?.packageIntegrity === 'VERIFIED'
     ? 'Verified during authorized access'
     : transfer.bundleHash ? 'Integrity evidence recorded; verify on access' : 'Not yet available';
@@ -41,7 +41,7 @@ function ReceivedPackageSummary({ transfer, consent, accessResult }) {
         <div><dt>Purpose</dt><dd><strong>{purposeMetadata(purposeOf(transfer)).label}</strong><small>HL7 {purposeMetadata(purposeOf(transfer)).code}</small></dd></div>
         <div><dt>Delivered</dt><dd>{formatDate(transfer.deliveredAt, 'Not yet delivered')}</dd></div>
         <div><dt>Consent state</dt><dd>{consentStatus ? <StatusPill status={consentStatus === 'PENDING' ? 'CONSENT_PENDING' : consentStatus} /> : 'Not available'}</dd></div>
-        <div><dt>Access status</dt><dd><StatusPill status={accessStatus} /></dd></div>
+        <div><dt>Access history</dt><dd>{previouslyAccessed ? 'Previously accessed' : 'Not yet opened'}</dd></div>
         <div><dt>Package integrity</dt><dd><strong>{integrity}</strong>{transfer.bundleHash && <small>Bundle digest evidence is present.</small>}</dd></div>
         <div><dt>FHIR validation</dt><dd><strong>{fhirValidation}</strong></dd></div>
       </dl>
@@ -91,7 +91,7 @@ export function FacilityBWorkspace({
     <div className="workspace-stack">
       <BlockedAccess message={blockedMessage} onDismiss={clearBlocked} />
       <section className="panel" aria-labelledby="received-title">
-        <div className="section-heading"><div><p className="eyebrow">Inbound exchange</p><h2 id="received-title">Access only verified, consented packages</h2><p>Review sender, consent, delivery, and access state. The backend verifies recipient identity, consent, signature, digest, and FHIR validity before returning content.</p></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Inbound exchange</p><h2 id="received-title">Access only verified, consented packages</h2><p>Access history records earlier opens. Select the access action to check current permission. The backend verifies recipient identity, consent, signature, digest, and FHIR validity before returning content.</p></div></div>
         <TransferTable transfers={transfers} consents={consents} evidenceByTransfer={accessResults} mode="received" user={user} onSelect={openDetails} actionFor={(transfer) => accessButton(transfer)} />
       </section>
 

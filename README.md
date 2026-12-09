@@ -12,11 +12,9 @@ This is research and engineering software. It is not production clinical softwar
 
 Run one synthetic-data evaluation: confirm a receiving organization can open a FHIR R4 record while consent is active, then check that a new access attempt is blocked after consent is revoked. Do not use real patient data.
 
-1. Use the [v1.0.0 release](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/releases/tag/v1.0.0) and follow the [Docker setup for that version](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/blob/v1.0.0/README.md#quick-start-with-docker-compose).
-2. Follow the [demo workflow](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/blob/v1.0.0/README.md#demonstration-workflow) with the [seeded demo accounts](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/blob/v1.0.0/README.md#demo-accounts). Approve consent, deliver the record, and confirm that the receiving organization can open it.
-3. Revoke consent as the synthetic patient. Try to open the record again as the receiving organization. Access should be blocked. Check the audit timeline for the decision.
+On `main`, follow the [local Docker setup](#quick-start-with-docker-compose) and the [step-by-step walkthrough](#demonstration-workflow) below. For a versioned evaluation, use the [v1.0.0 release](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/releases/tag/v1.0.0). The release is unchanged: see the [v1.0.0 setup notes](#running-the-original-v100-release) before starting it.
 
-This tests subsequent access through the prototype. It does not show that revocation removes copies already obtained outside it.
+This tests subsequent access through the prototype. It does not retract copies already obtained outside it.
 
 **Citing this work:** Cite the [Frontiers in Digital Health paper](https://doi.org/10.3389/fdgth.2026.1953969) for the broader architecture and identify the exact software release if you evaluated or reused the implementation. See [citation metadata](CITATION.cff).
 
@@ -108,12 +106,16 @@ cp .env.example .env
 docker compose --env-file .env up --build
 ```
 
+The first build downloads container images and dependencies and can take several minutes. Wait for the services to become healthy before opening the app. Compose on `main` publishes the frontend, backend and database ports only to `127.0.0.1`.
+
 Open:
 
 - Application: <http://localhost:3000>
 - Backend health: <http://localhost:8080/actuator/health>
 - OpenAPI JSON: <http://localhost:8080/v3/api-docs>
 - Swagger UI: <http://localhost:8080/swagger-ui.html>
+
+**If a port is already in use:** Change `FRONTEND_PORT`, `BACKEND_PORT` or `POSTGRES_PORT` in `.env` as needed. If you change the frontend port, also add its exact browser origin to `CORS_ALLOWED_ORIGINS` (for example, `http://localhost:3002` and `http://127.0.0.1:3002`). Use the new host port in your browser. Keep the Compose database URL pointed at `postgres:5432` and the frontend API URL at `/api`; the containers still use their original internal ports.
 
 Stop or reset the synthetic stack:
 
@@ -126,6 +128,10 @@ docker compose --env-file .env up --build
 ```
 
 Never reuse `.env.example` values outside an isolated local demonstration.
+
+### Running the original v1.0.0 release
+
+The tagged Compose file does not bind published ports to loopback. Run `main` for the local-only defaults. If your evaluation requires the original tag, use an isolated environment or make a local-only override for each published port before starting it. Record any local configuration changes with your evaluation. In v1.0.0, the received package table's **Accessed** label records an earlier successful open and does not mean that permission is still active.
 
 ## Demo accounts
 
@@ -142,14 +148,16 @@ All seeded accounts use password `demo-password`.
 
 ## Demonstration workflow
 
-1. Sign in as Facility A and request the seeded synthetic patient record for Facility B.
-2. Sign in as the patient and review requester, recipient, purpose, actions, resource scope, clinical-data dates, and consent dates.
-3. Approve or deny the request; approved consent can later be revoked.
-4. Return as Facility A and choose **Validate & deliver**.
-5. Sign in as Facility B and choose **Authorize & view**.
-6. Review the correlated audit timeline and read-only system-auditor views.
+Use **Demo role shortcuts**, then **Enter synthetic exchange**. To switch roles, close any open details panel with **Close details**, then open the account menu at the top right and choose **Sign out**. Use only the supplied synthetic data.
 
-Denied, expired, and revoked consent is blocked. Wrong-organization and unauthenticated access is blocked. Invalid FHIR cannot be delivered, and modified package content fails integrity verification.
+1. **Facility A → Transfer requests.** Choose **Alex Morgan (Synthetic)** and **Synthetic Specialty Hospital B**. Set the purpose to **Care coordination** so you can distinguish the new request from the seeded Treatment request. Keep the default clinical categories, leave the date overrides blank, and select **Request patient consent**. If repeating the demo, follow the newest request with that purpose.
+2. **Synthetic patient → Consent decisions.** Find the new request and select **Review**. Check the recipient, purpose and resource scope. Choose **Approve request**, then **Approve consent** to confirm.
+3. **Facility A → FHIR validation.** Find the approved request and select **Validate & deliver**.
+4. **Facility B → Received packages.** Select **Authorize & view** for that package. Confirm that it opens and the summary reports verified integrity and successful FHIR R4 Bundle validation.
+5. **Synthetic patient → Consent decisions.** Open the approved request with **Review**, choose **Revoke consent**, then confirm.
+6. **Facility B → Received packages.** Find the same package and select **Check access**. Expect a message that access was blocked and audited. The consent and transfer show **Revoked**. **Previously accessed** tells you that the package was opened before revocation, not that it can be opened now.
+7. **System auditor → Audit records.** Look for **Viewed**, **Consent revoked**, and **Authorization denied** under the same correlation ID. The correlation ID links the three events to the same exchange.
+
 
 ## Run applications locally without containerizing them
 
@@ -181,7 +189,7 @@ Start the frontend in a third terminal:
 ```bash
 cd frontend
 npm ci
-VITE_API_URL=/api VITE_PROXY_TARGET=http://localhost:8080 npm run dev -- --host 0.0.0.0
+VITE_API_URL=/api VITE_PROXY_TARGET=http://localhost:8080 npm run dev -- --host 127.0.0.1
 ```
 
 Open <http://localhost:5173>. Flyway applies migrations V1 through V4 automatically.

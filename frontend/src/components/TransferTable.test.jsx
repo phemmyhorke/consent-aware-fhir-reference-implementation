@@ -119,6 +119,21 @@ describe('TransferTable', () => {
     expect(screen.getByText('Not yet opened')).toBeInTheDocument();
   });
 
+  it('shows a successful open as history after consent is revoked', () => {
+    const revoked = {
+      ...transfers[0],
+      status: 'REVOKED',
+      consentStatus: 'REVOKED',
+      deliveredAt: '2026-07-17T14:00:00Z',
+      accessedAt: '2026-07-17T14:15:00Z',
+    };
+    render(<TransferTable transfers={[revoked]} mode="received" user={{ organizationId: 'org-b' }} />);
+    const row = screen.getByRole('row', { name: /Alex Morgan/ });
+    expect(screen.getByRole('columnheader', { name: 'Access history' })).toBeInTheDocument();
+    expect(within(row).getAllByText('Revoked')).toHaveLength(2);
+    expect(within(row).getByText('Previously accessed')).toBeInTheDocument();
+  });
+
   it('identifies rows with both a workflow action and details as multi-action rows', () => {
     render(
       <TransferTable

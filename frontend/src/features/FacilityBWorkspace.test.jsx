@@ -38,6 +38,7 @@ describe('FacilityBWorkspace received package summary', () => {
     await user.click(screen.getByRole('button', { name: /Details/i }));
     expect(within(screen.getByRole('group', { name: 'Available actions' })).getByRole('button', { name: 'Check access' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Received package summary' })).toBeInTheDocument();
+    expect(screen.getAllByText('Previously accessed')).toHaveLength(2);
     expect(screen.getByText('Verified during authorized access')).toBeInTheDocument();
     expect(screen.getByText('FHIR R4 Bundle validation passed during access')).toBeInTheDocument();
     expect(screen.getByText('Resources in this package')).toBeInTheDocument();
