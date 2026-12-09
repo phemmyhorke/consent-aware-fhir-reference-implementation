@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article for the architecture and identify the software release you used."
+type: software
+title: "Consent-Aware FHIR Exchange — Reference Implementation"
+authors:
+  - family-names: Oke
+    given-names: Femi
+repository-code: "https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "Operationalizing clinical artificial intelligence through secure FHIR pipelines: a zero-trust cloud reference architecture for EHR interoperability"
+  authors:
+    - family-names: Oke
+      given-names: Femi
+  journal: "Frontiers in Digital Health"
+  volume: 8
+  year: 2026
+  month: 9
+  doi: "10.3389/fdgth.2026.1953969"
