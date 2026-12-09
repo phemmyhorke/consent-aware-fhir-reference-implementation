@@ -8,6 +8,18 @@ The implementation uses a React frontend, Spring Boot backend, PostgreSQL databa
 
 This is research and engineering software. It is not production clinical software, a medical device, a regulatory compliance attestation, a certification, or evidence of deployment or adoption by a healthcare organization. Never enter real patient information.
 
+## Start here: Does revoking consent stop access?
+
+Run one synthetic-data evaluation: confirm a receiving organization can open a FHIR R4 record while consent is active, then check that a new access attempt is blocked after consent is revoked. Do not use real patient data.
+
+1. Use the [v1.0.0 release](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/releases/tag/v1.0.0) and follow the [Docker setup for that version](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/blob/v1.0.0/README.md#quick-start-with-docker-compose).
+2. Follow the [demo workflow](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/blob/v1.0.0/README.md#demonstration-workflow) with the [seeded demo accounts](https://github.com/phemmyhorke/consent-aware-fhir-reference-implementation/blob/v1.0.0/README.md#demo-accounts). Approve consent, deliver the record, and confirm that the receiving organization can open it.
+3. Revoke consent as the synthetic patient. Try to open the record again as the receiving organization. Access should be blocked. Check the audit timeline for the decision.
+
+This tests subsequent access through the prototype. It does not show that revocation removes copies already obtained outside it.
+
+**Citing this work:** Cite the [Frontiers in Digital Health paper](https://doi.org/10.3389/fdgth.2026.1953969) for the broader architecture and identify the exact software release if you evaluated or reused the implementation. See [citation metadata](CITATION.cff).
+
 ## The problem this project explores
 
 FHIR R4 provides a structured way to represent a patient's consent directive. Representing consent, however, is different from enforcing it.
