@@ -10,9 +10,9 @@ This is research and engineering software. It is not production clinical softwar
 
 ## Implementation note: platform-independent conformance method
 
-[Read or download the implementation note (PDF, public revision December 23, 2026)](docs/Consent-Enforcement-Cross-Organization-FHIR-Implementation-Note-2026-12-23.pdf). The note describes the decision checks, evidence requirements, worked synthetic examples, and 17 conformance checks independently of the reference application's technology stack. It is a research and technical evaluation resource, not an assertion of clinical readiness, regulatory compliance, or independent implementation of the entire method. The December 23 revision clarifies the publication status of related FHIR-AR research; the technical requirements are unchanged from the December 10 note. The original v1.0.0 software release remains unchanged.
+[Read or download the implementation note (PDF, published December 23, 2026)](docs/Consent-Enforcement-Cross-Organization-FHIR-Implementation-Note-2026-12-23.pdf). The note describes the decision checks, evidence requirements, worked synthetic examples, and 17 conformance checks independently of the reference application's technology stack. It is a research and technical evaluation resource, not an assertion of clinical readiness, regulatory compliance, or independent implementation of the entire method. The original v1.0.0 software release remains unchanged.
 
-**PDF SHA-256:** `17d0c529f68de3d56f33710ac468818e78b86822eae6d2801f66720e15ff2779`
+**PDF SHA-256:** `3b7d7f2005dc91654af0d58c673d70a3d1aab8328f02f67cb8ec6fb367cb3e3f`
 
 ## Start here: Does revoking consent stop access?
 
