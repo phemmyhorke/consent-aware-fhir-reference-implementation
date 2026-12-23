@@ -8,6 +8,12 @@ The implementation uses a React frontend, Spring Boot backend, PostgreSQL databa
 
 This is research and engineering software. It is not production clinical software, a medical device, a regulatory compliance attestation, a certification, or evidence of deployment or adoption by a healthcare organization. Never enter real patient information.
 
+## Implementation note: platform-independent conformance method
+
+[Read or download the implementation note (PDF, public revision December 23, 2026)](docs/Consent-Enforcement-Cross-Organization-FHIR-Implementation-Note-2026-12-23.pdf). The note describes the decision checks, evidence requirements, worked synthetic examples, and 17 conformance checks independently of the reference application's technology stack. It is a research and technical evaluation resource, not an assertion of clinical readiness, regulatory compliance, or independent implementation of the entire method. The December 23 revision clarifies the publication status of related FHIR-AR research; the technical requirements are unchanged from the December 10 note. The original v1.0.0 software release remains unchanged.
+
+**PDF SHA-256:** `17d0c529f68de3d56f33710ac468818e78b86822eae6d2801f66720e15ff2779`
+
 ## Start here: Does revoking consent stop access?
 
 Run one synthetic-data evaluation: confirm a receiving organization can open a FHIR R4 record while consent is active, then check that a new access attempt is blocked after consent is revoked. Do not use real patient data.
