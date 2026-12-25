@@ -14,6 +14,8 @@ This is research and engineering software. It is not production clinical softwar
 
 **PDF SHA-256:** `3b7d7f2005dc91654af0d58c673d70a3d1aab8328f02f67cb8ec6fb367cb3e3f`
 
+**Apply the method to your own synthetic system:** [Evaluation worksheet v0.1 (December 25, 2026)](docs/conformance-worksheet-v0.1.md) and [blank CSV results register](docs/conformance-results-template-v0.1.csv). The worksheet turns the note's 17 checks into example fixtures, expected outcomes and evidence requirements for another implementation; it includes a supplemental positive control. No assessment results are asserted, and the original release and note are unchanged.
+
 ## Start here: Does revoking consent stop access?
 
 Run one synthetic-data evaluation: confirm a receiving organization can open a FHIR R4 record while consent is active, then check that a new access attempt is blocked after consent is revoked. Do not use real patient data.
