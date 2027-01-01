@@ -4,6 +4,11 @@ map $cookie_review_access $reviewer_ok {
   default 0;
   "__REVIEWER_COOKIE__" 1;
 }
+# Browser HTTP Basic credentials belong only to /enter, not the app API.
+map $http_authorization $app_authorization {
+  default $http_authorization;
+  ~*^Basic\x20 "";
+}
 limit_req_zone $binary_remote_addr zone=reviewer_entry:10m rate=4r/m;
 server {
   listen __RENDER_PORT__;
@@ -41,6 +46,7 @@ server {
     if ($reviewer_ok = 0) { return 401; }
     proxy_pass http://127.0.0.1:8080;
     proxy_http_version 1.1;
+    proxy_set_header Authorization $app_authorization;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-Proto https;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
