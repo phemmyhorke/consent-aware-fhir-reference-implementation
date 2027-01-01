@@ -53,6 +53,17 @@ server {
     alias /app/reviewer-login.js;
     default_type application/javascript;
   }
+  location = /guide {
+    if ($reviewer_ok = 0) { return 302 /review; }
+    alias /app/reviewer-entry.html;
+    default_type text/html;
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'" always;
+  }
   location = /enter {
     limit_req zone=reviewer_entry burst=5 nodelay;
     auth_basic "Synthetic research reviewer demo";

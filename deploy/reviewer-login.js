@@ -27,7 +27,7 @@ form.addEventListener("submit", async (event) => {
       return;
     }
     input.value = "";
-    window.location.replace("/");
+    window.location.replace("/guide");
   } catch {
     status.textContent = "Unable to reach the reviewer gate. Try again in your browser.";
   } finally {
