@@ -22,6 +22,8 @@ COPY --from=build /workspace/target/synthetic-fhir-exchange-*.jar /app/app.jar
 COPY --from=frontend /src/dist/ /usr/share/nginx/html/
 COPY deploy/reviewer-nginx.conf.template /app/nginx.conf.template
 COPY deploy/reviewer-entry.html /app/reviewer-entry.html
+COPY deploy/reviewer-login.html /app/reviewer-login.html
+COPY deploy/reviewer-login.js /app/reviewer-login.js
 COPY deploy/reviewer-start.sh /app/reviewer-start.sh
 RUN chmod 0755 /app/reviewer-start.sh
 EXPOSE 10000
