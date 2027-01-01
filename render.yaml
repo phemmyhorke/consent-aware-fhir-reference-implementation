@@ -1,0 +1,38 @@
+# Dedicated, temporary, non-clinical reviewer environment.
+# Both resources must remain on the free tier. No paid plans or disks.
+services:
+  - type: web
+    name: consent-fhir-reviewer-demo
+    runtime: docker
+    branch: reviewer-demo
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile.reviewer
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: consent-fhir-reviewer-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: consent-fhir-reviewer-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: consent-fhir-reviewer-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_MASTER_KEY
+        generateValue: true
+      - key: REVIEW_ACCESS_CODE
+        generateValue: true
+databases:
+  - name: consent-fhir-reviewer-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+    ipAllowList: []
