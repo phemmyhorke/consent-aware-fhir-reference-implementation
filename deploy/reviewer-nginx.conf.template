@@ -1,4 +1,5 @@
 # Keep the gate separate from the application's Bearer authentication.
+map_hash_bucket_size 128;
 map $cookie_review_access $reviewer_ok {
   default 0;
   "__REVIEWER_COOKIE__" 1;
