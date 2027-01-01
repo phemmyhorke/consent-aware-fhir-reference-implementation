@@ -1,0 +1,51 @@
+# Keep the gate separate from the application's Bearer authentication.
+map $cookie_review_access $reviewer_ok {
+  default 0;
+  "__REVIEWER_COOKIE__" 1;
+}
+limit_req_zone $binary_remote_addr zone=reviewer_entry:10m rate=4r/m;
+server {
+  listen __RENDER_PORT__;
+  server_name _;
+  root /usr/share/nginx/html;
+  index index.html;
+  access_log off;
+  client_max_body_size 2m;
+  add_header X-Content-Type-Options nosniff always;
+  add_header X-Frame-Options DENY always;
+  add_header Referrer-Policy no-referrer always;
+  add_header Cache-Control "no-store" always;
+  add_header X-Robots-Tag "noindex, nofollow" always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
+  location = /healthz {
+    proxy_pass http://127.0.0.1:8080/actuator/health;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 10s;
+  }
+  location = /enter {
+    limit_req zone=reviewer_entry burst=5 nodelay;
+    auth_basic "Synthetic research reviewer demo";
+    auth_basic_user_file /etc/nginx/reviewer.htpasswd;
+    alias /app/reviewer-entry.html;
+    default_type text/html;
+    add_header Set-Cookie "review_access=__REVIEWER_COOKIE__; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=14400";
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'" always;
+  }
+  location /api/ {
+    if ($reviewer_ok = 0) { return 401; }
+    proxy_pass http://127.0.0.1:8080;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+  location / {
+    if ($reviewer_ok = 0) { return 302 /enter; }
+    try_files $uri $uri/ /index.html;
+  }
+}
