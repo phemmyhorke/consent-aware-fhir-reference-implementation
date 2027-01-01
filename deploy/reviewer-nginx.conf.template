@@ -31,6 +31,20 @@ server {
     proxy_connect_timeout 2s;
     proxy_read_timeout 10s;
   }
+  location = /review {
+    alias /app/reviewer-login.html;
+    default_type text/html;
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header X-Frame-Options DENY always;
+    add_header Referrer-Policy no-referrer always;
+    add_header X-Robots-Tag "noindex, nofollow" always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" always;
+  }
+  location = /reviewer-login.js {
+    alias /app/reviewer-login.js;
+    default_type application/javascript;
+  }
   location = /enter {
     limit_req zone=reviewer_entry burst=5 nodelay;
     auth_basic "Synthetic research reviewer demo";
@@ -54,7 +68,7 @@ server {
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
   }
   location / {
-    if ($reviewer_ok = 0) { return 302 /enter; }
+    if ($reviewer_ok = 0) { return 302 /review; }
     try_files $uri $uri/ /index.html;
   }
 }
