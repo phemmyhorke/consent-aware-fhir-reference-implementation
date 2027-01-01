@@ -6,8 +6,8 @@ map $cookie_review_access $reviewer_ok {
 }
 # Browser HTTP Basic credentials belong only to /enter, not the app API.
 map $http_authorization $app_authorization {
-  default $http_authorization;
-  ~*^Basic\x20 "";
+  default "";
+  ~*^Bearer $http_authorization;
 }
 limit_req_zone $binary_remote_addr zone=reviewer_entry:10m rate=4r/m;
 server {
