@@ -1,0 +1,19 @@
+{
+  "name": "Synthetic FHIR reviewer sandbox",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [
+    10000
+  ],
+  "portsAttributes": {
+    "10000": {
+      "label": "Gated synthetic FHIR reviewer demo",
+      "onAutoForward": "silent"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  }
+}
