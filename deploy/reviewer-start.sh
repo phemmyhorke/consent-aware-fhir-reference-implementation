@@ -9,7 +9,8 @@ umask 077
 : "${REVIEW_ACCESS_CODE:?Required}"
 : "${RENDER_EXTERNAL_URL:?Render external HTTPS URL required}"
 [[ "$DATABASE_URL" == postgresql://* && "$DATABASE_URL" == *@* ]] || exit 1
-[[ "$RENDER_EXTERNAL_URL" == https://* ]] || exit 1
+[[ "$RENDER_EXTERNAL_URL" =~ ^https://[A-Za-z0-9.-]+$ ]] || exit 1
+external_host="${RENDER_EXTERNAL_URL#https://}"
 [[ "$REVIEW_ACCESS_CODE" =~ ^[A-Za-z0-9+/=]{32,}$ ]] || exit 1
 export DB_URL="jdbc:postgresql://${DATABASE_URL##*@}"
 export SERVER_ADDRESS=127.0.0.1 SERVER_PORT=8080
@@ -25,7 +26,7 @@ cookie="$(openssl rand -hex 32)"
 printf 'reviewer:%s\n' "$(printf '%s' "$REVIEW_ACCESS_CODE" | openssl passwd -apr1 -stdin)" > /etc/nginx/reviewer.htpasswd
 chown root:www-data /etc/nginx/reviewer.htpasswd
 chmod 0640 /etc/nginx/reviewer.htpasswd
-sed -e "s/__REVIEWER_COOKIE__/$cookie/g" -e "s/__RENDER_PORT__/$port/g" /app/nginx.conf.template > /etc/nginx/conf.d/reviewer.conf
+sed -e "s/__REVIEWER_COOKIE__/$cookie/g" -e "s/__RENDER_PORT__/$port/g" -e "s|__REVIEWER_EXTERNAL_ORIGIN__|$RENDER_EXTERNAL_URL|g" -e "s|__REVIEWER_EXTERNAL_HOST__|$external_host|g" /app/nginx.conf.template > /etc/nginx/conf.d/reviewer.conf
 chmod 0640 /etc/nginx/conf.d/reviewer.conf
 nginx -t
 # The Java port is ONLY on loopback. Only the gated nginx listener is public.
