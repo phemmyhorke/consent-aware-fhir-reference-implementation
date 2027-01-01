@@ -13,6 +13,8 @@ limit_req_zone $binary_remote_addr zone=reviewer_entry:10m rate=4r/m;
 server {
   listen __RENDER_PORT__;
   server_name _;
+  # Preserve relative redirects behind the HTTPS Codespaces forwarding proxy.
+  absolute_redirect off;
   root /usr/share/nginx/html;
   index index.html;
   access_log off;
