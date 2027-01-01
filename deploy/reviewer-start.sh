@@ -14,7 +14,8 @@ umask 077
 export DB_URL="jdbc:postgresql://${DATABASE_URL##*@}"
 export SERVER_ADDRESS=127.0.0.1 SERVER_PORT=8080
 export CORS_ALLOWED_ORIGINS="$RENDER_EXTERNAL_URL"
-export SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=4 SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=1
+export SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=3 SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=1
+export SERVER_TOMCAT_THREADS_MAX=12 SERVER_TOMCAT_THREADS_MIN_SPARE=2
 export JWT_TTL=PT1H
 port="${PORT:-10000}"
 [[ "$port" =~ ^[0-9]{2,5}$ ]] || exit 1
@@ -27,7 +28,7 @@ chmod 0640 /etc/nginx/conf.d/reviewer.conf
 nginx -t
 # The Java port is ONLY on loopback. Only the gated nginx listener is public.
 # Do not pass the reviewer code to the JVM process.
-env -u REVIEW_ACCESS_CODE -u DATABASE_URL setpriv --reuid=10001 --regid=10001 --clear-groups java -Xms64m -Xmx280m -XX:ActiveProcessorCount=2 -XX:+ExitOnOutOfMemoryError -jar /app/app.jar &
+env -u REVIEW_ACCESS_CODE -u DATABASE_URL setpriv --reuid=10001 --regid=10001 --clear-groups java -Xms64m -Xmx300m -Xss512k -XX:+UseSerialGC -XX:ReservedCodeCacheSize=32m -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=1 -XX:+ExitOnOutOfMemoryError -jar /app/app.jar &
 java_pid=$!
 nginx -g 'daemon off;' &
 proxy_pid=$!
