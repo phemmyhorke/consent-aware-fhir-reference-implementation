@@ -9,6 +9,14 @@ map $http_authorization $app_authorization {
   default "";
   ~*^Bearer $http_authorization;
 }
+# Codespaces rewrites its same-origin HTTPS requests to its loopback origin.
+# Restore only that exact origin when the trusted forwarding host/protocol match.
+# Leave unrelated origins unchanged for Spring's existing CORS allowlist.
+map "$http_origin|$http_x_forwarded_proto|$http_x_forwarded_host|$http_sec_fetch_site" $app_origin {
+  default $http_origin;
+  "http://localhost:__RENDER_PORT__|https|__REVIEWER_EXTERNAL_HOST__|same-origin" "__REVIEWER_EXTERNAL_ORIGIN__";
+  "http://localhost:__RENDER_PORT__|https|__REVIEWER_EXTERNAL_HOST__|" "__REVIEWER_EXTERNAL_ORIGIN__";
+}
 limit_req_zone $binary_remote_addr zone=reviewer_entry:10m rate=4r/m;
 server {
   listen __RENDER_PORT__;
@@ -63,6 +71,7 @@ server {
     proxy_pass http://127.0.0.1:8080;
     proxy_http_version 1.1;
     proxy_set_header Authorization $app_authorization;
+    proxy_set_header Origin $app_origin;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-Proto https;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
